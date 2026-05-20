@@ -32,7 +32,7 @@ let mouseEaseX=0, mouseEaseY=0;
 const FS={D:[44,76],T:[17,28],B:[13,15],S:[9,11]};
 const GROUPS=[
   'Foundation','Foundation','Foundation','Foundation',
-  'Visual System','Visual System','Visual System',
+  'Visual System','Visual System','Visual System','Visual System',
   'Application','Application'
 ];
 
@@ -41,7 +41,7 @@ let lang='en';
 const TX={en:{
   guideline:'BRAND GUIDELINES', sname:'CLAIRFLAME STUDIO',
   s0:'Introduction',s1:'Mission & Vision',s2:'Personality',
-  s3:'Core Values',s4:'Logo',s5:'Typography',s6:'Imagery',s7:'Voice',s8:'Contact',
+  s3:'Core Values',s4:'Logo',s5:'Color',s6:'Typography',s7:'Imagery',s8:'Voice',s9:'Contact',
   tagline:'Artful, kinetic sculpture for brands.',
   heroBody:'This guide defines the visual language, tone,\nand behaviors that shape Clairflame across\nevery touchpoint.',
   explore:'EXPLORE GUIDELINES  →',
@@ -65,7 +65,7 @@ const TX={en:{
   processLbl:'EXPERIENCE PATH',
   processSteps:['Encounter','React','Remember','Return'],
   eye2:'01.02 — BRAND PERSONALITY',
-  pTitle:'SHARP.\nKINETIC.\nALIVE.',
+  pTitle:'SHARP KINETIC IDENTITY',
   traits:[
     {n:'KINETIC',d:'Every mark breathes. Visual systems are living animations — always in motion, always reactive.'},
     {n:'SHARP',d:'Precise geometry, clean silhouettes, zero excess. The studio structures, never decorates.'},
@@ -73,6 +73,12 @@ const TX={en:{
     {n:'PLAYFUL',d:'Wit and experimentation underpin every project. Bold choices with a knowing, irreverent edge.'},
   ],
   pills:['KINETIC','SHARP','THEATRICAL','EXPERIMENTAL','PLAYFUL','BOLD','RHYTHMIC','PERFORMATIVE'],
+  personalityLead:'Clairflame behaves like a moving visual system: direct, energetic, and memorable without becoming decorative.',
+  personalityModes:[
+    ['SHARP','Precise silhouettes, high contrast, and clear hierarchy.'],
+    ['KINETIC','Movement appears through rhythm, ribbons, scale shifts, and animated interaction.'],
+    ['ALIVE','The mascot, icons, and layouts feel responsive, expressive, and full of character.'],
+  ],
   eye3:'01.03 — CORE VALUES',
   vals:[
     {n:'MOTION',d:'Every identity is a living system. Graphics breathe, move, and evolve — never static.'},
@@ -85,9 +91,9 @@ const TX={en:{
   eye4:'02 — LOGO',l4title:'Logo Lockups',
   l4body:'Three approved mark configurations. Always reproduce from approved files — never redraw.',
   lLockups:[
-    {t:'FLAT RED',d:'Primary. On white or dark backgrounds.'},
-    {t:'OUTLINED',d:'High-contrast + small print sizes.'},
-    {t:'WHITE MARK',d:'Reverse. Dark backgrounds only.'},
+    {t:'PRIMARY MARK',d:'Full mascot mark for hero, covers, and high-impact moments.'},
+    {t:'SIMPLIFIED MARK',d:'Cleaner mark for small UI, signage, and places where detail must stay legible.'},
+    {t:'CLEAR / REVERSE',d:'Use when the mark needs open space or reversed contrast on controlled backgrounds.'},
   ],
   clearLbl:'CLEAR SPACE RULE',
   clearTxt:'Maintain clear space equal to the height of "C" on all sides.\nDigital minimum: 120px wide  ·  Print minimum: 30mm.',
@@ -95,9 +101,39 @@ const TX={en:{
   dos:['Use on approved backgrounds','Maintain clear space on all sides','Scale proportionally — never distort','Reproduce from master art files'],
   donts:['Stretch, rotate, or skew the mark','Place on busy or low-contrast backgrounds','Redraw or recreate the mascot form','Add shadows, glows, or effects'],
   inContextLbl:'IN CONTEXT',
-  eye5:'03 — TYPOGRAPHY',
+  eye5:'03 — COLOR', colorTitle:'Color System',
+  colorIntro:'The palette balances a volcanic red with dark structure and kinetic green. Use red as the signal, green as the field, and black as the anchor.',
+  primaryLbl:'PRIMARY PALETTE',
+  tintLbl:'APPROVED TINTS & SHADES',
+  usageLbl:'COLOR USAGE RULES',
+  palette:[
+    ['Flame Red','#E71422','Primary signal, logo mark, active states'],
+    ['Kinetic Green','#6EB452','Main field, backgrounds, poster energy'],
+    ['Deep Black','#040000','Typography, contrast, structural panels'],
+    ['Studio Dark','#081205','Dark sections, navigation, grounding'],
+    ['Ash White','#F8F8F8','Reverse type and breathing space'],
+  ],
+  tints:[
+    ['Red 80','#EF4A55'],['Red 45','#F58B92'],['Red Dark','#6A2123'],
+    ['Green 80','#8BC571'],['Green 45','#B8D8A8'],['Green Dark','#508834'],
+    ['Black 80','#33302F'],['Dark 60','#384432'],['White 70','#D8DED3'],
+  ],
+  colorRules:[
+    'Use Flame Red for emphasis only: logo, active states, key rules, and calls to action.',
+    'Keep large reading areas on Kinetic Green or Studio Dark; avoid red as a full-page background.',
+    'Pair red with deep black or green for high contrast; do not place red on saturated pink/orange.',
+    'Tints may support diagrams, ribbons, and UI accents, but primary brand recognition comes from red + green + black.',
+  ],
+  eye6:'04 — TYPOGRAPHY',
   typoCaption:'Primary Display · Barlow Condensed Black · 900',
   typoBodyCaption:'Body Text — Barlow Light · 300',
+  typeSystemLbl:'PRIMARY / SECONDARY TYPEFACES',
+  typeSystem:[
+    ['Display','Barlow Condensed Black','Large headlines, posters, chapter entrances'],
+    ['Secondary','Barlow / Arial Bold','Card titles, navigation, UI labels'],
+    ['Body','Arial / Helvetica Neue','Paragraphs, captions, explanations'],
+    ['Backup','Impact / Arial Narrow / Courier New','Web-safe fallbacks when brand fonts are unavailable'],
+  ],
   hierLbl:'TYPEFACE HIERARCHY',
   hierRows:[
     ['Display','Barlow Condensed Black','900','44–76px','Hero, posters, section headers'],
@@ -107,16 +143,22 @@ const TX={en:{
   ],
   fallbackLbl:'WEB-SAFE FALLBACKS',
   fallbackTxt:'Barlow Condensed → Arial Narrow / Impact\nBarlow Regular → Arial / Helvetica Neue\nSpace Mono → Courier New',
-  eye6:'04 — IMAGERY',i6title:'Illustration\n& Imagery',
+  eye7:'05 — IMAGERY',i6title:'Illustration\n& Imagery',
   i6body:'Clairflame visual direction emphasizes kinetic energy, bold forms, and theatrical staging.',
   artLbl:'ILLUSTRATION / ART DIRECTION',
   artTxt:'Flat-yet-energetic style. Bold outlines, saturated palettes, and movement baked into every element.',
   mascotLbl:'MASCOT — EXPRESSION STATES',
   mascotTxt:'Five approved expression states for different brand contexts. Reproduce from approved artwork only.',
+  iconLbl:'ICONOGRAPHY',
+  iconTxt:'Icons use the same sharp mascot logic: simple silhouettes, heavy contrast, and one clear action. Keep edges bold, avoid tiny internal detail, and use approved red/black/white colorways.',
+  textureLbl:'TEXTURES / PATTERNS',
+  textureTxt:'Confetti, ribbons, grain, and wave lines may be used as supporting motion texture. They should add rhythm without covering key typography or logo artwork.',
+  dataLbl:'DATA VISUALIZATION',
+  dataTxt:'Charts should feel kinetic but readable: thick bars, strong labels, red only for highlights, green or dark fields for context.',
   photoLbl:'PHOTOGRAPHY DIRECTION',
   photoTxt:'High-contrast, directional. Motion blur, strong shadows, dramatic angles. Avoid flat or pastel photography.',
   bannerLbl:'ENVIRONMENTAL GRAPHICS / BANNER',
-  eye7:'05 — VOICE & TONE',
+  eye8:'06 — VOICE & TONE',
   voiceQ:'"Sharp but never cold.\nExperimental but never inaccessible."',
   tones:[
     {n:'SHARP',d:'Get to the point. No filler, no padding. Every sentence earns its place.'},
@@ -127,7 +169,9 @@ const TX={en:{
   soundLbl:'SOUND LIKE THIS',notLbl:'NOT LIKE THIS',
   dos2:['Artful, kinetic sculpture for brands.','Brands that move. Identities that last.',"We don't make logos. We build systems.",'Sharp forms. Controlled energy. Real presence.'],
   donts2:["We are a creative agency that helps brands.","Our passionate team delivers results.",'Innovative solutions for modern businesses.',"Leveraging storytelling to drive engagement."],
-  eye8:'CONTACT',
+  grammarLbl:'GRAMMAR / STYLE PREFERENCES',
+  grammarRules:['Use short sentences with active verbs.','Lead with the visual or emotional effect before the service category.','Use sentence case for body copy and uppercase for system labels.','Avoid buzzwords unless they describe a visible design behavior.'],
+  eye9:'CONTACT',
   contactSub:"Start a conversation. Let's build\nsomething that moves.",
   addr:'123 Creative District, Brooklyn, NY 11201',
   email:'hello@clairflame.studio',
@@ -137,7 +181,7 @@ const TX={en:{
 },cn:{
   guideline:'品牌规范',sname:'CLAIRFLAME 工作室',
   s0:'介绍',s1:'使命与愿景',s2:'品牌个性',
-  s3:'核心价值',s4:'标志规范',s5:'字体排印',s6:'视觉素材',s7:'语气声调',s8:'联系我们',
+  s3:'核心价值',s4:'标志规范',s5:'色彩系统',s6:'字体排印',s7:'视觉素材',s8:'语气声调',s9:'联系我们',
   tagline:'为品牌创造艺术动态雕塑。',
   heroBody:'本指南定义了视觉语言、语气和行为规范，\n塑造 Clairflame 在每个接触点的品牌体验。',
   explore:'探索品牌规范  →',
@@ -161,7 +205,7 @@ const TX={en:{
   processLbl:'体验路径',
   processSteps:['遇见','反应','记住','回到品牌'],
   eye2:'01.02 — 品牌个性',
-  pTitle:'锋利。\n动感。\n鲜活。',
+  pTitle:'锋利的动态身份',
   traits:[
     {n:'动感',d:'每一个标记都有呼吸。视觉系统是活的动画——始终运动，始终反应。'},
     {n:'锋利',d:'精确的几何形态，干净的轮廓，零多余。工作室构建结构，从不装饰。'},
@@ -169,6 +213,12 @@ const TX={en:{
     {n:'趣味性',d:'每个项目都蕴含机智与实验精神。大胆的选择，带着一丝不羁。'},
   ],
   pills:['动感','锋利','戏剧性','实验性','趣味性','大胆','节奏感','表演性'],
+  personalityLead:'Clairflame 像一个会移动的视觉系统：直接、有能量、容易被记住，但不依赖无意义装饰。',
+  personalityModes:[
+    ['锋利','轮廓精确、对比强烈、信息层级清楚。'],
+    ['动感','通过节奏、彩带、尺度变化和交互动画表现运动。'],
+    ['鲜活','吉祥物、图标和版面都应有反应、有表情、有角色感。'],
+  ],
   eye3:'01.03 — 核心价值',
   vals:[
     {n:'运动',d:'每一个品牌身份都是活的系统。图形呼吸、运动、进化——从不静止。'},
@@ -181,9 +231,9 @@ const TX={en:{
   eye4:'02 — 标志规范',l4title:'标志锁定格式',
   l4body:'三种批准的标志配置。始终从原始文件复现——切勿重新绘制。',
   lLockups:[
-    {t:'纯红版',d:'标准版。白色或深色背景首选。'},
-    {t:'描边版',d:'高对比度与小尺寸印刷。'},
-    {t:'白色版',d:'反转版。仅用于深色背景。'},
+    {t:'主标志',d:'完整吉祥物标志，用于封面、主视觉和高识别场景。'},
+    {t:'简化标志',d:'用于小尺寸界面、导视和需要保持清晰度的位置。'},
+    {t:'留白 / 反转版',d:'用于需要开放空间或在受控背景上形成反差的场景。'},
   ],
   clearLbl:'安全间距规则',
   clearTxt:'所有侧面保持等于字母"C"高度的安全间距。\n数字最小尺寸：宽120px  ·  印刷最小尺寸：宽30mm。',
@@ -191,9 +241,39 @@ const TX={en:{
   dos:['用于批准的背景上','保持所有侧面安全间距','等比缩放，切勿变形','从原始文件复现标志'],
   donts:['拉伸、旋转或倾斜标志','放置在复杂低对比度背景','重新绘制或再创作吉祥物','添加阴影、发光或特效'],
   inContextLbl:'实际应用',
-  eye5:'03 — 字体排印',
+  eye5:'03 — 色彩系统', colorTitle:'色彩系统',
+  colorIntro:'色彩系统用火焰红制造识别点，用动态绿承载空间，用深黑建立结构。红色负责提示，绿色负责场域，黑色负责稳定。',
+  primaryLbl:'主色板',
+  tintLbl:'批准色阶与辅助色',
+  usageLbl:'色彩使用规则',
+  palette:[
+    ['火焰红','#E71422','标志、激活状态、重点信息'],
+    ['动态绿','#6EB452','主背景、海报能量、视觉场域'],
+    ['深黑','#040000','文字、对比、结构面板'],
+    ['工作室暗绿','#081205','深色章节、导航、空间基底'],
+    ['灰白','#F8F8F8','反白文字与留白'],
+  ],
+  tints:[
+    ['红 80','#EF4A55'],['红 45','#F58B92'],['暗红','#6A2123'],
+    ['绿 80','#8BC571'],['绿 45','#B8D8A8'],['暗绿','#508834'],
+    ['黑 80','#33302F'],['暗绿 60','#384432'],['白 70','#D8DED3'],
+  ],
+  colorRules:[
+    '火焰红只用于强调：标志、当前状态、关键规则和行动按钮。',
+    '大面积阅读区域使用动态绿或工作室暗绿，避免整页大红背景。',
+    '红色应搭配深黑或绿色形成高对比，不放在高饱和粉色或橙色上。',
+    '辅助色可用于图表、彩带和界面提示，但核心识别仍来自红、绿、黑。',
+  ],
+  eye6:'04 — 字体排印',
   typoCaption:'主显示字体 · Barlow Condensed Black · 900字重',
   typoBodyCaption:'正文字体 — Barlow Light · 300字重',
+  typeSystemLbl:'主字体 / 副字体',
+  typeSystem:[
+    ['展示字体','Barlow Condensed Black','大标题、海报、章节入口'],
+    ['副标题','Barlow / Arial Bold','卡片标题、导航、界面标签'],
+    ['正文字体','Arial / Helvetica Neue','段落、说明、注释'],
+    ['备用字体','Impact / Arial Narrow / Courier New','品牌字体不可用时的网页安全替代'],
+  ],
   hierLbl:'字体层级规范',
   hierRows:[
     ['展示级','Barlow Condensed Black','900','44–76px','主标题、海报、章节标题'],
@@ -203,16 +283,22 @@ const TX={en:{
   ],
   fallbackLbl:'网页安全备用字体',
   fallbackTxt:'Barlow Condensed → 微软雅黑 / Arial Narrow\nBarlow Regular → 苹方 / Helvetica Neue\nSpace Mono → Courier New',
-  eye6:'04 — 视觉素材',i6title:'插图与视觉素材',
+  eye7:'05 — 视觉素材',i6title:'插图与视觉素材',
   i6body:'Clairflame 视觉方向强调动态能量、大胆形态与戏剧性舞台感。',
   artLbl:'插图 / 美术指导',
   artTxt:'扁平而富有活力的风格，粗轮廓线，饱和调色板，运动感融入每一个元素。',
   mascotLbl:'吉祥物 — 表情状态',
   mascotTxt:'五种批准的表情状态，适用于不同品牌场景。始终从原始文件复现，切勿修改。',
+  iconLbl:'图标规范',
+  iconTxt:'图标延续吉祥物的锋利逻辑：轮廓简洁、对比强、动作明确。边缘要厚重，避免细碎内部细节，只使用批准的红、黑、白色系。',
+  textureLbl:'纹理 / 图案',
+  textureTxt:'彩带、颗粒、波形线和纸屑可作为动态纹理使用。它们应增加节奏，而不能遮挡关键文字或标志。',
+  dataLbl:'数据可视化',
+  dataTxt:'图表需要有动感但保持易读：粗柱、清晰标签，红色只用于强调，绿色或深色作为上下文背景。',
   photoLbl:'摄影方向',
   photoTxt:'高对比度、有方向性。运动模糊、强烈阴影、戏剧性角度。避免平淡或粉彩色调。',
   bannerLbl:'环境图形 / 横幅',
-  eye7:'05 — 语气与声调',
+  eye8:'06 — 语气与声调',
   voiceQ:'"锋利但不冷漠。\n实验性但不晦涩。"',
   tones:[
     {n:'锋利',d:'直击要点。无冗余，无填充。每一句话都要赢得它的位置。'},
@@ -223,7 +309,9 @@ const TX={en:{
   soundLbl:'应该这样说',notLbl:'避免这样说',
   dos2:['为品牌创造艺术动态雕塑。','运动的品牌。持久的身份。','我们不制作标志，我们构建系统。','锋利的形态。可控的能量。真实的存在。'],
   donts2:['我们是一家帮助品牌的创意机构。','我们充满激情的团队交付成果。','为现代企业提供创新解决方案。','通过讲故事推动参与度。'],
-  eye8:'联系我们',
+  grammarLbl:'语法 / 风格偏好',
+  grammarRules:['使用短句和主动动词。','先描述视觉或情绪效果，再说明服务类别。','正文使用自然句式，系统标签可使用大写或短标签。','避免空泛流行词，除非它描述了可见的设计行为。'],
+  eye9:'联系我们',
   contactSub:'开始对话。\n让我们共同打造会移动的东西。',
   addr:'美国纽约布鲁克林创意区123号，邮编11201',
   email:'hello@clairflame.studio',
@@ -311,13 +399,14 @@ function buildSections(){
   sections=[
     {key:'s0',h:m?920:820, dark:true, fn:drawHero},
     {key:'s1',h:m?700:600,dark:false,fn:drawMission},
-    {key:'s2',h:m?980:820,dark:false,fn:drawPersonality},
+    {key:'s2',h:m?1180:960,dark:false,fn:drawPersonality},
     {key:'s3',h:m?700:620, dark:false,fn:drawValues},
-    {key:'s4',h:m?1380:1120,dark:true,fn:drawLogo},
-    {key:'s5',h:m?900:780, dark:false,fn:drawTypo},
-    {key:'s6',h:m?1680:1460,dark:true, fn:drawImagery},
-    {key:'s7',h:m?760:650, dark:false,fn:drawVoice},
-    {key:'s8',h:m?340:300, dark:true, fn:drawContact},
+    {key:'s4',h:m?1540:1240,dark:true,fn:drawLogo},
+    {key:'s5',h:m?980:820, dark:false,fn:drawColor},
+    {key:'s6',h:m?1120:980, dark:false,fn:drawTypo},
+    {key:'s7',h:m?2020:1740,dark:true, fn:drawImagery},
+    {key:'s8',h:m?900:760, dark:false,fn:drawVoice},
+    {key:'s9',h:m?340:300, dark:true, fn:drawContact},
   ];
   let y=0;
   sections.forEach(s=>{s.y=y;y+=s.h;});
@@ -464,6 +553,14 @@ function containImage(img,x,y,w,h){
   image(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
 }
 
+function drawLogoMark(img,x,y,w,h){
+  if(!img) return;
+  let sc=min(w/img.width,h/img.height);
+  imageMode(CENTER);tint(255);
+  image(img,x+w/2,y+h/2,img.width*sc,img.height*sc);
+  imageMode(CORNER);noTint();
+}
+
 function drawGlobalOverlay(){
   let cw=width-navW;
   let p=constrain(targetScroll/max(1,totalH-height),0,1);
@@ -487,8 +584,8 @@ function drawSectionLocator(cw,p){
   let n=activeSec+1, total=sections.length;
   let title=T('s'+activeSec).toUpperCase();
   let group=groupLabel(activeSec);
-  let x=isMobile?14:navW+22, y=isMobile?64:16;
-  let w=isMobile?width-28:min(420,cw-44);
+  let x=isMobile?104:navW+22, y=isMobile?8:16;
+  let w=isMobile?max(190,width-118):min(420,cw-44);
   let h=isMobile?36:40;
   fill(8,18,5,isMobile?210:180);noStroke();rect(x,y,w,h,2);
   stroke(255,255,255,18);strokeWeight(1);noFill();rect(x,y,w,h,2);noStroke();
@@ -507,7 +604,7 @@ function drawSectionLocator(cw,p){
 function groupLabel(idx){
   if(lang==='cn'){
     if(idx<4) return '基础系统';
-    if(idx<7) return '视觉系统';
+    if(idx<8) return '视觉系统';
     return '应用规范';
   }
   return GROUPS[idx]||'Guidelines';
@@ -703,19 +800,34 @@ function drawPersonality(cw,ch,dark){
   ey(T('eye2'),PAD,cy); cy+=20;
   cy+=10;
 
-  // big title — auto-fit to column width
-  let colW=isMobile?cw-PAD*2:(cw-PAD*2)*0.54;
-  let lines=T('pTitle').split('\n');
-  let titleSz=min(fitText(lines[0],colW*0.92,150),150);
-  lines.forEach((line,i)=>{
-    fill(i%2===0?color(...BLK):color(...RED));
-    textSize(titleSz);textStyle(BOLD);textAlign(LEFT,TOP);
-    text(line,PAD,cy);
-    cy+=titleSz*0.88;
-  });
-  cy+=20;
+  let colW=isMobile?cw-PAD*2:(cw-PAD*2)*0.58;
+  let titleSz=min(fitText(T('pTitle').toUpperCase(),colW*0.9,92),isMobile?54:86);
+  fill(...BLK);textSize(titleSz);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(T('pTitle').toUpperCase(),PAD,cy,colW);
+  cy+=titleSz*(isMobile?1.8:1.05)+10;
+  cy=drawWrapped(T('personalityLead'),PAD,cy,colW,false,fz(FS.B),NORMAL,1.45,210)+26;
+
+  if(!isMobile&&imgLogo3){
+    let mx=cw-PAD-260, my=72, ms=210;
+    fill(...BLK,7);noStroke();circle(mx+ms/2,my+ms/2,ms*1.18);
+    imageMode(CENTER);tint(255,210);image(imgLogo3,mx+ms/2,my+ms/2,ms,ms);imageMode(CORNER);noTint();
+  }
 
   hr(cy,cw,dark); cy+=24;
+
+  let modes=T('personalityModes');
+  let mCols=isMobile?1:3, mGap=8, mW=(cw-PAD*2-(mCols-1)*mGap)/mCols;
+  let mH=max(118,max(...modes.map(m=>tH(m[1],mW-28,fz(FS.B),1.38)))+62);
+  modes.forEach((m,i)=>{
+    let x=PAD+(i%mCols)*(mW+mGap), y=cy+floor(i/mCols)*(mH+mGap);
+    fill(...C_SUBTLE);noStroke();rect(x,y,mW,mH,3);
+    fill(i===1?color(...RED):color(...BLK));textSize(fz([18,26]));textStyle(BOLD);textAlign(LEFT,TOP);
+    text(m[0],x+14,y+14,mW-28,28);
+    drawWrapped(m[1],x+14,y+52,mW-28,false,fz(FS.B),NORMAL,1.38,190);
+  });
+  cy+=ceil(modes.length/mCols)*(mH+mGap)+24;
+
+  hr(cy,cw,dark); cy+=20;
 
   // trait cards — use real measured heights
   let tr=T('traits');
@@ -807,16 +919,13 @@ function drawLogo(cw,ch,dark){
   let lks=T('lLockups');
   let cols=isMobile?1:3, gap=8, lw=(cw-PAD*2-(cols-1)*gap)/cols, lh=isMobile?190:230;
   let bgs=[[26,52,16],[238,238,238],[14,14,14]];
-  let wordCols=[WHT,BLK,WHT];
+  let logos=[imgLogo3,imgLogo2,imgLogo1];
   lks.forEach((lk,i)=>{
     let col=i%cols, row=floor(i/cols);
     let lx=PAD+col*(lw+gap), ly=cy+row*(lh+78);
     fill(...bgs[i]);noStroke();rect(lx,ly,lw,lh,3);
     stroke(...RED,55);strokeWeight(1);noFill();rect(lx+10,ly+10,lw-20,lh-20,0);noStroke();
-    fill(...wordCols[i]);textSize(min(lw*0.14,34));textStyle(BOLD);textAlign(CENTER,CENTER);
-    text('CLAIR',lx+lw/2,ly+lh*0.42);
-    fill(...(i===1?RED:RED));text('FLAME',lx+lw/2,ly+lh*0.56);
-    fill(...wordCols[i]);textSize(min(lw*0.09,22));text('STUDIO',lx+lw/2,ly+lh*0.68);
+    drawLogoMark(logos[i],lx+lw*0.2,ly+lh*0.12,lw*0.6,lh*0.68);
     fill(...WHT,215);textSize(fz([11,13]));textStyle(BOLD);textAlign(LEFT,TOP);
     text(lk.t,lx,ly+lh+14);
     drawWrapped(lk.d,lx,ly+lh+34,lw,true,fz(FS.S),NORMAL,1.35,120);
@@ -827,6 +936,19 @@ function drawLogo(cw,ch,dark){
 
   lbl(T('clearLbl'),PAD,cy,dark); cy+=18;
   cy=drawWrapped(T('clearTxt'),PAD,cy,cw-PAD*2,true,fz(FS.B),NORMAL,1.45,165)+22;
+
+  hr(cy,cw,dark); cy+=18;
+
+  let logoStripH=isMobile?150:120;
+  fill(255,255,255,6);noStroke();rect(PAD,cy,cw-PAD*2,logoStripH,3);
+  lbl(lang==='cn'?'原始标志素材':'SOURCE LOGO ASSETS',PAD+14,cy+12,dark);
+  let srcLogos=[imgLogo1,imgLogo2,imgLogo3];
+  srcLogos.forEach((im,i)=>{
+    let boxW=(cw-PAD*2-28)/3, x=PAD+14+i*boxW, y=cy+34;
+    stroke(...WHT,16);strokeWeight(1);noFill();rect(x,y,boxW-14,logoStripH-48,2);noStroke();
+    drawLogoMark(im,x+8,y+6,boxW-30,logoStripH-60);
+  });
+  cy+=logoStripH+22;
 
   hr(cy,cw,dark); cy+=18;
 
@@ -859,11 +981,65 @@ function drawLogo(cw,ch,dark){
 }
 
 // ════════════════════════════════════════════════════════════
+//  SECTION: COLOR
+// ════════════════════════════════════════════════════════════
+function drawColor(cw,ch,dark){
+  fill(...BLK,4);textSize(isMobile?120:190);textStyle(BOLD);textAlign(RIGHT,TOP);text('03',cw-PAD*0.2,-18);
+
+  let cy=58;
+  ey(T('eye5'),PAD,cy); cy+=20; cy+=8;
+
+  let titleSz=min(fitText(T('colorTitle').toUpperCase(),(cw-PAD*2)*0.72),82);
+  fill(...BLK);textSize(titleSz);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(T('colorTitle').toUpperCase(),PAD,cy);
+  cy+=titleSz*0.96+12;
+  cy=drawWrapped(T('colorIntro'),PAD,cy,(cw-PAD*2)*(isMobile?1:0.72),false,fz(FS.B),NORMAL,1.45,210)+28;
+
+  hr(cy,cw,dark); cy+=18;
+
+  lbl(T('primaryLbl'),PAD,cy,dark); cy+=18;
+  let pal=T('palette'), cols=isMobile?1:5, gap=6;
+  let sw=(cw-PAD*2-(cols-1)*gap)/cols, sh=isMobile?86:132;
+  pal.forEach((p,i)=>{
+    let x=PAD+(i%cols)*(sw+gap), y=cy+floor(i/cols)*(sh+gap);
+    fill(p[1]);noStroke();rect(x,y,sw,sh,3);
+    let light=i===4||i===1;
+    fill(...(light?BLK:WHT),light?210:235);textSize(fz([12,15]));textStyle(BOLD);textAlign(LEFT,TOP);
+    text(p[0],x+12,y+12,sw-24,18);
+    textSize(fz(FS.S));textStyle(NORMAL);text(p[1],x+12,y+34,sw-24,14);
+    drawWrapped(p[2],x+12,y+58,sw-24,!light,fz([9,11]),NORMAL,1.25,light?170:190);
+  });
+  cy+=ceil(pal.length/cols)*(sh+gap)+26;
+
+  lbl(T('tintLbl'),PAD,cy,dark); cy+=18;
+  let ts=T('tints'), tCols=isMobile?3:9, tw=(cw-PAD*2-(tCols-1)*4)/tCols, th=74;
+  ts.forEach((t,i)=>{
+    let x=PAD+(i%tCols)*(tw+4), y=cy+floor(i/tCols)*(th+4);
+    fill(t[1]);noStroke();rect(x,y,tw,th,2);
+    fill(i===1||i===4||i===8?color(...BLK,190):color(...WHT,220));textSize(fz([8,10]));textStyle(BOLD);textAlign(LEFT,TOP);
+    text(t[0],x+8,y+8,tw-12,12);
+    textStyle(NORMAL);text(t[1],x+8,y+24,tw-12,12);
+  });
+  cy+=ceil(ts.length/tCols)*(th+4)+28;
+
+  hr(cy,cw,dark); cy+=18;
+  lbl(T('usageLbl'),PAD,cy,dark); cy+=20;
+  let rules=T('colorRules'), rCols=isMobile?1:2, rw=(cw-PAD*2-(rCols-1)*8)/rCols;
+  let rh=max(92,max(...rules.map(r=>tH(r,rw-36,fz(FS.B),1.38)))+44);
+  rules.forEach((r,i)=>{
+    let x=PAD+(i%rCols)*(rw+8), y=cy+floor(i/rCols)*(rh+8);
+    fill(...C_SUBTLE);noStroke();rect(x,y,rw,rh,3);
+    fill(...RED);circle(x+18,y+24,9);
+    drawWrapped(r,x+34,y+14,rw-48,false,fz(FS.B),BOLD,1.38,210);
+  });
+}
+
+// ════════════════════════════════════════════════════════════
 //  SECTION: TYPOGRAPHY
 // ════════════════════════════════════════════════════════════
 function drawTypo(cw,ch,dark){
   let cy=58;
-  ey(T('eye5'),PAD,cy); cy+=20; cy+=8;
+  ey(T('eye6'),PAD,cy); cy+=20; cy+=8;
 
   // full-width ghost specimen
   let ghostSz=min(fitText('CLAIRFLAME',cw-PAD*2),140);
@@ -885,6 +1061,23 @@ function drawTypo(cw,ch,dark){
   text(T('tagline'),PAD,cy,(cw-PAD*2)*(isMobile?1:0.65));
   cy+=tH(T('tagline'),(cw-PAD*2)*(isMobile?1:0.65),fz(FS.B))+6;
   lbl(T('typoBodyCaption'),PAD,cy,dark); cy+=fz(FS.S)*1.6+20;
+
+  hr(cy,cw,dark); cy+=16;
+
+  lbl(T('typeSystemLbl'),PAD,cy,dark); cy+=fz(FS.S)*1.4+10;
+  let typeCards=T('typeSystem');
+  let tCols=isMobile?1:4, gap=6, tW=(cw-PAD*2-(tCols-1)*gap)/tCols;
+  let tCardH=max(116,max(...typeCards.map(t=>tH(t[2],tW-28,fz([10,12]),1.35)))+68);
+  typeCards.forEach((t,i)=>{
+    let x=PAD+(i%tCols)*(tW+gap), y=cy+floor(i/tCols)*(tCardH+gap);
+    fill(i===0?color(...RED,28):color(...BLK,8));noStroke();rect(x,y,tW,tCardH,3);
+    fill(i===0?color(...RED):color(...BLK));textSize(fz([13,18]));textStyle(BOLD);textAlign(LEFT,TOP);
+    text(t[0],x+14,y+14,tW-28,20);
+    fill(...BLK,190);textSize(fz([10,12]));textStyle(BOLD);
+    text(t[1],x+14,y+42,tW-28,16);
+    drawWrapped(t[2],x+14,y+64,tW-28,false,fz([10,12]),NORMAL,1.35,150);
+  });
+  cy+=ceil(typeCards.length/tCols)*(tCardH+gap)+18;
 
   hr(cy,cw,dark); cy+=16;
 
@@ -922,7 +1115,7 @@ function drawTypo(cw,ch,dark){
 // ════════════════════════════════════════════════════════════
 function drawImagery(cw,ch,dark){
   let cy=58;
-  ey(T('eye6'),PAD,cy); cy+=20; cy+=8;
+  ey(T('eye7'),PAD,cy); cy+=20; cy+=8;
 
   let titSz=min(fitText(T('i6title').split('\n')[0],(cw-PAD*2)*(isMobile?0.9:0.52),105),isMobile?58:92);
   T('i6title').split('\n').forEach((line,i)=>{
@@ -955,6 +1148,51 @@ function drawImagery(cw,ch,dark){
 
   cy=max(cy+ph,dcy)+34;
 
+  hr(cy,cw,dark); cy+=18;
+  let ruleCards=[
+    [T('iconLbl'),T('iconTxt'),'icon'],
+    [T('textureLbl'),T('textureTxt'),'texture'],
+    [T('dataLbl'),T('dataTxt'),'data'],
+  ];
+  let rCols=isMobile?1:3, rGap=8, rW=(cw-PAD*2-(rCols-1)*rGap)/rCols;
+  let rH=max(180,max(...ruleCards.map(r=>tH(r[1],rW-30,fz(FS.B),1.42)))+88);
+  ruleCards.forEach((r,i)=>{
+    let x=PAD+(i%rCols)*(rW+rGap), y=cy+floor(i/rCols)*(rH+rGap);
+    fill(255,255,255,7);noStroke();rect(x,y,rW,rH,3);
+    fill(...RED);textSize(fz([12,15]));textStyle(BOLD);textAlign(LEFT,TOP);
+    text(r[0],x+14,y+14,rW-28,18);
+    drawWrapped(r[1],x+14,y+42,rW-28,true,fz(FS.B),NORMAL,1.42,160);
+    push();
+    translate(x+rW-62,y+rH-58);
+    if(r[2]==='icon'){
+      if(imgLogo3){tint(255,150);image(imgLogo3,-6,-8,52,52);noTint();}
+      stroke(...WHT,120);strokeWeight(3);noFill();arc(22,20,42,42,PI*0.15,PI*0.78);
+    }else if(r[2]==='texture'){
+      stroke(...RED,150);strokeWeight(4);noFill();beginShape();
+      for(let j=0;j<6;j++)curveVertex(j*12,sin(j*1.2+frameCount*0.02)*14);
+      endShape();
+      stroke(255,220,0,150);beginShape();
+      for(let j=0;j<6;j++)curveVertex(j*12,22+cos(j*1.1+frameCount*0.018)*12);
+      endShape();
+    }else{
+      noStroke();fill(...RED,170);rect(0,22,10,26,2);
+      fill(...WHT,90);rect(16,6,10,42,2);rect(32,16,10,32,2);rect(48,0,10,48,2);
+    }
+    pop();
+  });
+  cy+=ceil(ruleCards.length/rCols)*(rH+rGap)+34;
+
+  lbl(lang==='cn'?'标志素材 / 使用场景':'LOGO ASSET USE CASES',PAD,cy,dark); cy+=18;
+  let logoUse=[imgLogo1,imgLogo2,imgLogo3], useCols=isMobile?1:3, useW=(cw-PAD*2-(useCols-1)*8)/useCols, useH=160;
+  logoUse.forEach((im,i)=>{
+    let x=PAD+(i%useCols)*(useW+8), y=cy+floor(i/useCols)*(useH+8);
+    fill(255,255,255,7);noStroke();rect(x,y,useW,useH,3);
+    drawLogoMark(im,x+18,y+12,useW-36,92);
+    let cap=lang==='cn'?['封面与主视觉','导航与小尺寸','图标与交互状态'][i]:['Hero and posters','Navigation and small sizes','Icons and interactive states'][i];
+    drawWrapped(cap,x+14,y+112,useW-28,true,fz(FS.S),BOLD,1.25,155);
+  });
+  cy+=ceil(logoUse.length/useCols)*(useH+8)+28;
+
   lbl(T('bannerLbl'),PAD,cy-14,dark);
   if(imgBanner){
     let bh=isMobile?130:min((cw-PAD*2)*0.22,180);
@@ -977,10 +1215,10 @@ function drawImagery(cw,ch,dark){
 //  SECTION: VOICE
 // ════════════════════════════════════════════════════════════
 function drawVoice(cw,ch,dark){
-  fill(...BLK,3);textSize(isMobile?100:140);textStyle(BOLD);textAlign(RIGHT,TOP);text('05',cw-PAD*0.2,-12);
+  fill(...BLK,3);textSize(isMobile?100:140);textStyle(BOLD);textAlign(RIGHT,TOP);text('06',cw-PAD*0.2,-12);
 
   let cy=58;
-  ey(T('eye7'),PAD,cy); cy+=20; cy+=8;
+  ey(T('eye8'),PAD,cy); cy+=20; cy+=8;
 
   // big quote
   let qSz=fz([18,30]);
@@ -1022,6 +1260,19 @@ function drawVoice(cw,ch,dark){
       drawWrapped(ex,cw/2+22,cy+i*36,cw/2-PAD-28,false,fz(FS.B),ITALIC,1.25,110);
     });
   }
+  cy+=T('dos2').length*36+20;
+
+  hr(cy,cw,dark); cy+=16;
+  lbl(T('grammarLbl'),PAD,cy,dark); cy+=18;
+  let gr=T('grammarRules'), gCols=isMobile?1:2, gW=(cw-PAD*2-(gCols-1)*8)/gCols;
+  let gH=max(78,max(...gr.map(g=>tH(g,gW-44,fz(FS.B),1.35)))+38);
+  gr.forEach((g,i)=>{
+    let x=PAD+(i%gCols)*(gW+8), y=cy+floor(i/gCols)*(gH+8);
+    fill(...C_SUBTLE);noStroke();rect(x,y,gW,gH,3);
+    fill(...RED);textSize(fz([15,20]));textStyle(BOLD);textAlign(CENTER,TOP);
+    text(nf(i+1,2),x+22,y+14);
+    drawWrapped(g,x+44,y+14,gW-58,false,fz(FS.B),BOLD,1.35,205);
+  });
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1029,7 +1280,7 @@ function drawVoice(cw,ch,dark){
 // ════════════════════════════════════════════════════════════
 function drawContact(cw,ch,dark){
   let cy=48;
-  ey(T('eye8'),PAD,cy); cy+=20; cy+=10;
+  ey(T('eye9'),PAD,cy); cy+=20; cy+=10;
 
   let nameSz=fz([22,36]);
   fill(...WHT);textSize(nameSz);textStyle(BOLD);textAlign(LEFT,TOP);text('CLAIRFLAME STUDIO',PAD,cy);
