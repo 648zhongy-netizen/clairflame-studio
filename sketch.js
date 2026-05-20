@@ -4,26 +4,29 @@
 // ═══════════════════════════════════════════════════════════
 
 // ── COLORS ──────────────────────────────────────────────────
-const NAV_BG  = [12,  12,  12];
-const C_BG    = [110, 180, 82];   // #6eb452
-const C_DARK  = [8,   18,  5 ];
-const C_CARD   = [80,  136, 52];
-const C_SUBTLE = [94,  152, 64];   // subtle card on green
-const C_YELLOW = [255, 220,  0 ];  // flash yellow
-const RED     = [231, 20,  34];
+const NAV_BG  = [0, 41, 28];       // Charleston green
+const C_BG    = [240, 231, 194];   // Starlight
+const C_DARK  = [0, 41, 28];       // Charleston green
+const C_CARD   = [104, 116, 81];   // Olive
+const C_SUBTLE = [104, 116, 81];   // Olive
+const C_YELLOW = [240, 231, 194];  // Starlight flash
+const RED     = [149, 65, 48];     // Leather accent
 const BLK     = [14,  14,  14];
 const WHT     = [248, 248, 248];
 const RULE_G  = [0,0,0,45];
 const RULE_D  = [255,255,255,18];
+const BLUE    = [59, 0, 20];       // Wine
+const PINK    = [149, 65, 48];     // Leather
+const TEAL    = [104, 116, 81];    // Olive
 const CONF_COLS=[
-  [231,20,34],[255,215,0],[255,105,180],
-  [0,200,255],[255,140,0],[180,80,220],
-  [110,180,82],[255,255,255],[106,34,35]
+  [231,20,34],[149,65,48],[104,116,81],
+  [240,231,194],[59,0,20],[255,255,255]
 ];
 
 // ── IMAGES ──────────────────────────────────────────────────
 let imgLogo1,imgLogo2,imgLogo3,imgBanner,imgPoster;
 let imgMk1,imgMk2,imgMk3,imgMk4,imgMk5;
+let imgScene1,imgScene2,imgScene3,imgLockup;
 
 // ── LAYOUT ──────────────────────────────────────────────────
 let navW=240, PAD=58, isMobile=false;
@@ -102,27 +105,26 @@ const TX={en:{
   donts:['Stretch, rotate, or skew the mark','Place on busy or low-contrast backgrounds','Redraw or recreate the mascot form','Add shadows, glows, or effects'],
   inContextLbl:'IN CONTEXT',
   eye5:'03 — COLOR', colorTitle:'Color System',
-  colorIntro:'The palette balances a volcanic red with dark structure and kinetic green. Use red as the signal, green as the field, and black as the anchor.',
+  colorIntro:'The palette grounds Clairflame in deep green, olive, warm starlight, and leather red. Flame Red remains the logo signal, while the extended range supports calmer editorial pages.',
   primaryLbl:'PRIMARY PALETTE',
   tintLbl:'APPROVED TINTS & SHADES',
   usageLbl:'COLOR USAGE RULES',
   palette:[
-    ['Flame Red','#E71422','Primary signal, logo mark, active states'],
-    ['Kinetic Green','#6EB452','Main field, backgrounds, poster energy'],
-    ['Deep Black','#040000','Typography, contrast, structural panels'],
-    ['Studio Dark','#081205','Dark sections, navigation, grounding'],
-    ['Ash White','#F8F8F8','Reverse type and breathing space'],
+    ['Charleston Green','#00291C','Primary background, navigation, quiet structure'],
+    ['Olive','#687451','Cards, section fields, secondary surfaces'],
+    ['Starlight','#F0E7C2','Reading areas, breathing space, editorial panels'],
+    ['Leather','#954130','Rules, captions, warm accents, secondary emphasis'],
   ],
   tints:[
-    ['Red 80','#EF4A55'],['Red 45','#F58B92'],['Red Dark','#6A2123'],
-    ['Green 80','#8BC571'],['Green 45','#B8D8A8'],['Green Dark','#508834'],
-    ['Black 80','#33302F'],['Dark 60','#384432'],['White 70','#D8DED3'],
+    ['Flame Red','#E71422'],['Wine','#3B0014'],['Green 80','#335447'],
+    ['Green 45','#7F958B'],['Olive 80','#87926D'],['Olive 45','#C3C9B8'],
+    ['Cream 80','#F5EFD8'],['Leather 70','#B16A59'],['Ink','#0E0E0E'],
   ],
   colorRules:[
-    'Use Flame Red for emphasis only: logo, active states, key rules, and calls to action.',
-    'Keep large reading areas on Kinetic Green or Studio Dark; avoid red as a full-page background.',
-    'Pair red with deep black or green for high contrast; do not place red on saturated pink/orange.',
-    'Tints may support diagrams, ribbons, and UI accents, but primary brand recognition comes from red + green + black.',
+    'Use Charleston Green as the main structural field: navigation, dark sections, and quiet page depth.',
+    'Use Starlight for long reading sections so the brand feels editorial instead of neon.',
+    'Keep Flame Red mostly inside the mascot and high-priority signals, not as a full-page wash.',
+    'Extend with Olive, Leather, and Wine for professional depth while preserving strong contrast.',
   ],
   eye6:'04 — TYPOGRAPHY',
   typoCaption:'Primary Display · Barlow Condensed Black · 900',
@@ -242,27 +244,26 @@ const TX={en:{
   donts:['拉伸、旋转或倾斜标志','放置在复杂低对比度背景','重新绘制或再创作吉祥物','添加阴影、发光或特效'],
   inContextLbl:'实际应用',
   eye5:'03 — 色彩系统', colorTitle:'色彩系统',
-  colorIntro:'色彩系统用火焰红制造识别点，用动态绿承载空间，用深黑建立结构。红色负责提示，绿色负责场域，黑色负责稳定。',
+  colorIntro:'色彩系统以深绿、橄榄绿、暖星光色和皮革红建立更成熟的品牌底色。火焰红保留为标志与重点信号，扩展色用于更安静的编辑型页面。',
   primaryLbl:'主色板',
   tintLbl:'批准色阶与辅助色',
   usageLbl:'色彩使用规则',
   palette:[
-    ['火焰红','#E71422','标志、激活状态、重点信息'],
-    ['动态绿','#6EB452','主背景、海报能量、视觉场域'],
-    ['深黑','#040000','文字、对比、结构面板'],
-    ['工作室暗绿','#081205','深色章节、导航、空间基底'],
-    ['灰白','#F8F8F8','反白文字与留白'],
+    ['查尔斯顿绿','#00291C','主背景、导航、稳定结构'],
+    ['橄榄绿','#687451','卡片、章节场域、次级表面'],
+    ['星光色','#F0E7C2','阅读区域、留白、编辑面板'],
+    ['皮革红','#954130','线条、注释、暖色强调'],
   ],
   tints:[
-    ['红 80','#EF4A55'],['红 45','#F58B92'],['暗红','#6A2123'],
-    ['绿 80','#8BC571'],['绿 45','#B8D8A8'],['暗绿','#508834'],
-    ['黑 80','#33302F'],['暗绿 60','#384432'],['白 70','#D8DED3'],
+    ['火焰红','#E71422'],['酒红','#3B0014'],['深绿 80','#335447'],
+    ['深绿 45','#7F958B'],['橄榄 80','#87926D'],['橄榄 45','#C3C9B8'],
+    ['奶油 80','#F5EFD8'],['皮革 70','#B16A59'],['墨黑','#0E0E0E'],
   ],
   colorRules:[
-    '火焰红只用于强调：标志、当前状态、关键规则和行动按钮。',
-    '大面积阅读区域使用动态绿或工作室暗绿，避免整页大红背景。',
-    '红色应搭配深黑或绿色形成高对比，不放在高饱和粉色或橙色上。',
-    '辅助色可用于图表、彩带和界面提示，但核心识别仍来自红、绿、黑。',
+    '查尔斯顿绿用于主结构：导航、深色章节和页面深度。',
+    '星光色用于长文本阅读区，让品牌更像专业编辑系统，而不是荧光背景。',
+    '火焰红主要留给吉祥物和高优先级信号，不大面积铺满页面。',
+    '用橄榄绿、皮革红和酒红扩展层次，同时保持清晰对比。',
   ],
   eye6:'04 — 字体排印',
   typoCaption:'主显示字体 · Barlow Condensed Black · 900字重',
@@ -374,6 +375,10 @@ function preload(){
   imgMk3=loadImage('mockup3.png');   // app icon phone
   imgMk4=loadImage('mockup4.jpg');   // signage
   imgMk5=loadImage('mockup5.png');   // poster wall
+  imgScene1=loadImage('scene-portfolio-entry.png');
+  imgScene2=loadImage('scene-contact-icon.png');
+  imgScene3=loadImage('scene-payment-icon.png');
+  imgLockup=loadImage('lockup-system.png');
 }
 
 // ════════════════════════════════════════════════════════════
@@ -401,11 +406,11 @@ function buildSections(){
     {key:'s1',h:m?700:600,dark:false,fn:drawMission},
     {key:'s2',h:m?1180:960,dark:false,fn:drawPersonality},
     {key:'s3',h:m?700:620, dark:false,fn:drawValues},
-    {key:'s4',h:m?1540:1240,dark:true,fn:drawLogo},
+    {key:'s4',h:m?2500:2500,dark:true,fn:drawLogo},
     {key:'s5',h:m?980:820, dark:false,fn:drawColor},
     {key:'s6',h:m?1120:980, dark:false,fn:drawTypo},
-    {key:'s7',h:m?2020:1740,dark:true, fn:drawImagery},
-    {key:'s8',h:m?900:760, dark:false,fn:drawVoice},
+    {key:'s7',h:m?4400:4400,dark:true, fn:drawImagery},
+    {key:'s8',h:m?1120:980, dark:false,fn:drawVoice},
     {key:'s9',h:m?340:300, dark:true, fn:drawContact},
   ];
   let y=0;
@@ -493,9 +498,11 @@ function draw(){
     fill(...(s.dark?C_DARK:C_BG));noStroke();rect(0,s.y,cw,s.h);
     let inView=s.y+s.h>scrollY-80&&s.y<scrollY+height+80;
     if(inView){
+      let gy=max(s.y,scrollY-80), gh=min(s.y+s.h,scrollY+height+80)-gy;
+      drawGrain(0,gy,cw,gh,s.dark);
       window._drawOffY=s.y;
       let reveal=easeOutCubic(constrain((scrollY+height-s.y)/(height*0.78),0,1));
-      push();translate(0,s.y+lerp(18,0,reveal));s.fn(cw,s.h,s.dark);drawSectionAnchor(i,cw,s.dark);pop();
+      push();translate(0,s.y+lerp(18,0,reveal));s.fn(cw,s.h,s.dark);pop();
     }
     // Softer separator between sections
     stroke(180,180,180,12);strokeWeight(1);
@@ -535,6 +542,29 @@ function lbl(txt,x,y,d){fill(d?color(255,255,255,80):color(14,14,14,100));textSi
 function hr(y,cw,d){let rc=d?RULE_D:RULE_G;stroke(rc[0],rc[1],rc[2],rc[3]||255);strokeWeight(1);line(PAD,y,cw-PAD,y);noStroke();}
 function card(x,y,w,h,col){fill(...(col||C_CARD));noStroke();rect(x,y,w,h,3);}
 
+function drawGrain(x,y,w,h,dark){
+  let step=isMobile?42:34;
+  noStroke();
+  for(let gx=x+6;gx<x+w;gx+=step){
+    for(let gy=y+8;gy<y+h;gy+=step){
+      let n=noise(gx*0.011,gy*0.011);
+      if(n>0.74){
+        let a=dark?7:6;
+        fill(dark?255:0,a);
+        rect(gx,gy,1,1);
+      }
+    }
+  }
+}
+
+function retroButton(x,y,w,h,label,hover,accent){
+  fill(hover?color(...C_YELLOW):color(...(accent||C_CARD)));
+  stroke(...BLK);strokeWeight(2);rect(x,y,w,h,3);
+  fill(...BLK,70);noStroke();rect(x+4,y+h,w, h>34?4:3,2);
+  fill(...BLK);textSize(fz(FS.S));textStyle(BOLD);textAlign(CENTER,CENTER);
+  text(label,x+w/2,y+h/2+1);
+}
+
 function coverImage(img,x,y,w,h){
   if(!img) return;
   let ir=img.width/img.height, br=w/h;
@@ -559,6 +589,43 @@ function drawLogoMark(img,x,y,w,h){
   imageMode(CENTER);tint(255);
   image(img,x+w/2,y+h/2,img.width*sc,img.height*sc);
   imageMode(CORNER);noTint();
+}
+
+function drawAssetStackItem(img,label,x,y,maxW,dark,opts){
+  if(!img) return 0;
+  let o=opts||{};
+  let w=min(maxW,o.maxW||maxW);
+  let ir=img.width/img.height;
+  let h=w/ir;
+  if(o.maxH&&h>o.maxH){h=o.maxH;w=h*ir;}
+  let bx=x+(maxW-w)/2;
+  lbl(label,x,y,dark);
+  y+=18;
+  fill(255,255,255,dark?5:10);noStroke();rect(bx-10,y-10,w+20,h+20,2);
+  stroke(...RED,52);strokeWeight(1);noFill();rect(bx-10,y-10,w+20,h+20,2);noStroke();
+  containImage(img,bx,y,w,h);
+  return h+54;
+}
+
+function drawLockupGuide(x,y,w){
+  if(!imgLockup) return 0;
+  let maxH=isMobile?520:720;
+  let ir=imgLockup.width/imgLockup.height;
+  let iw=w, ih=iw/ir;
+  if(ih>maxH){ih=maxH;iw=ih*ir;}
+  let ix=x+(w-iw)/2;
+  fill(...C_BG);noStroke();rect(ix-10,y-10,iw+20,ih+20,2);
+  containImage(imgLockup,ix,y,iw,ih);
+  return ih+34;
+}
+
+function downloadAsset(file){
+  let a=document.createElement('a');
+  a.href=file;
+  a.download=file;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 
 function drawGlobalOverlay(){
@@ -709,9 +776,7 @@ function drawHero(cw,ch,dark){
 
   // CTA button
   let ctaHover=mouseX>navW+PAD&&mouseX<navW+PAD+218&&mouseY>cy-scrollY&&mouseY<cy-scrollY+42;
-  fill(ctaHover?color(...RED,26):color(0,0,0,0));stroke(...RED);strokeWeight(2);rect(PAD,cy,218,42,0);
-  noStroke();fill(...WHT);textSize(fz(FS.S));textStyle(BOLD);
-  text(T('explore'),PAD+16,cy+14);
+  retroButton(PAD,cy,218,42,T('explore'),ctaHover,C_CARD);
   regHit('hero_cta',PAD,cy,218,42);
   cy+=58;
 
@@ -806,12 +871,6 @@ function drawPersonality(cw,ch,dark){
   text(T('pTitle').toUpperCase(),PAD,cy,colW);
   cy+=titleSz*(isMobile?1.8:1.05)+10;
   cy=drawWrapped(T('personalityLead'),PAD,cy,colW,false,fz(FS.B),NORMAL,1.45,210)+26;
-
-  if(!isMobile&&imgLogo3){
-    let mx=cw-PAD-260, my=72, ms=210;
-    fill(...BLK,7);noStroke();circle(mx+ms/2,my+ms/2,ms*1.18);
-    imageMode(CENTER);tint(255,210);image(imgLogo3,mx+ms/2,my+ms/2,ms,ms);imageMode(CORNER);noTint();
-  }
 
   hr(cy,cw,dark); cy+=24;
 
@@ -916,26 +975,7 @@ function drawLogo(cw,ch,dark){
   let introW=(cw-PAD*2)*(isMobile?1:0.68);
   cy=drawWrapped(T('l4body'),PAD,cy,introW,true,fz(FS.B),NORMAL,1.45,155)+28;
 
-  let lks=T('lLockups');
-  let cols=isMobile?1:3, gap=8, lw=(cw-PAD*2-(cols-1)*gap)/cols, lh=isMobile?190:230;
-  let bgs=[[26,52,16],[238,238,238],[14,14,14]];
-  let logos=[imgLogo3,imgLogo2,imgLogo1];
-  lks.forEach((lk,i)=>{
-    let col=i%cols, row=floor(i/cols);
-    let lx=PAD+col*(lw+gap), ly=cy+row*(lh+78);
-    fill(...bgs[i]);noStroke();rect(lx,ly,lw,lh,3);
-    stroke(...RED,55);strokeWeight(1);noFill();rect(lx+10,ly+10,lw-20,lh-20,0);noStroke();
-    drawLogoMark(logos[i],lx+lw*0.2,ly+lh*0.12,lw*0.6,lh*0.68);
-    fill(...WHT,215);textSize(fz([11,13]));textStyle(BOLD);textAlign(LEFT,TOP);
-    text(lk.t,lx,ly+lh+14);
-    drawWrapped(lk.d,lx,ly+lh+34,lw,true,fz(FS.S),NORMAL,1.35,120);
-  });
-  cy+=ceil(lks.length/cols)*(lh+78)+14;
-
-  hr(cy,cw,dark); cy+=18;
-
-  lbl(T('clearLbl'),PAD,cy,dark); cy+=18;
-  cy=drawWrapped(T('clearTxt'),PAD,cy,cw-PAD*2,true,fz(FS.B),NORMAL,1.45,165)+22;
+  cy+=drawLockupGuide(PAD,cy,cw-PAD*2);
 
   hr(cy,cw,dark); cy+=18;
 
@@ -945,8 +985,12 @@ function drawLogo(cw,ch,dark){
   let srcLogos=[imgLogo1,imgLogo2,imgLogo3];
   srcLogos.forEach((im,i)=>{
     let boxW=(cw-PAD*2-28)/3, x=PAD+14+i*boxW, y=cy+34;
-    stroke(...WHT,16);strokeWeight(1);noFill();rect(x,y,boxW-14,logoStripH-48,2);noStroke();
+    let hovering=mouseX>navW+x&&mouseX<navW+x+boxW-14&&mouseY>(window._drawOffY||0)-scrollY+y&&mouseY<(window._drawOffY||0)-scrollY+y+logoStripH-48;
+    fill(hovering?color(...RED,22):color(0,0,0,0));noStroke();rect(x,y,boxW-14,logoStripH-48,2);
+    stroke(...WHT,hovering?42:16);strokeWeight(1);noFill();rect(x,y,boxW-14,logoStripH-48,2);noStroke();
     drawLogoMark(im,x+8,y+6,boxW-30,logoStripH-60);
+    retroButton(x+boxW-82,y+logoStripH-76,58,24,'PNG ↓',hovering,C_CARD);
+    regHit('download_logo'+(i+1),x,y,boxW-14,logoStripH-48);
   });
   cy+=logoStripH+22;
 
@@ -968,16 +1012,16 @@ function drawLogo(cw,ch,dark){
   hr(cy,cw,dark); cy+=18;
 
   lbl(T('inContextLbl'),PAD,cy,dark); cy+=18;
-  let mkImgs=[imgMk1,imgMk2,imgMk4];
-  let mkCols=isMobile?1:3, mkGap=8, mkW=(cw-PAD*2-(mkCols-1)*mkGap)/mkCols;
-  let mkH=min(mkW*0.62,isMobile?180:170);
-  mkImgs.forEach((img,i)=>{
-    if(!img) return;
-    let mx2=PAD+i%mkCols*(mkW+mkGap), my2=cy+floor(i/mkCols)*(mkH+mkGap);
-    fill(255,255,255,8);noStroke();rect(mx2,my2,mkW,mkH,2);
-    containImage(img,mx2+8,my2+8,mkW-16,mkH-16);
-    stroke(...RED,80);strokeWeight(1);noFill();rect(mx2,my2,mkW,mkH,2);
+  let mkImgs=[
+    [imgMk1,lang==='cn'?'名片系统':'Business Card System'],
+    [imgMk2,lang==='cn'?'户外广告牌':'Billboard System'],
+    [imgMk4,lang==='cn'?'空间标牌':'Spatial Signage'],
+  ];
+  let stackW=min(cw-PAD*2,isMobile?cw-PAD*2:780);
+  mkImgs.forEach(item=>{
+    cy+=drawAssetStackItem(item[0],item[1],PAD,cy,stackW,dark,{maxW:stackW,maxH:isMobile?220:340});
   });
+  cy+=32;
 }
 
 // ════════════════════════════════════════════════════════════
@@ -998,12 +1042,12 @@ function drawColor(cw,ch,dark){
   hr(cy,cw,dark); cy+=18;
 
   lbl(T('primaryLbl'),PAD,cy,dark); cy+=18;
-  let pal=T('palette'), cols=isMobile?1:5, gap=6;
+  let pal=T('palette'), cols=isMobile?1:4, gap=6;
   let sw=(cw-PAD*2-(cols-1)*gap)/cols, sh=isMobile?86:132;
   pal.forEach((p,i)=>{
     let x=PAD+(i%cols)*(sw+gap), y=cy+floor(i/cols)*(sh+gap);
     fill(p[1]);noStroke();rect(x,y,sw,sh,3);
-    let light=i===4||i===1;
+    let light=i===1||i===2||i===3;
     fill(...(light?BLK:WHT),light?210:235);textSize(fz([12,15]));textStyle(BOLD);textAlign(LEFT,TOP);
     text(p[0],x+12,y+12,sw-24,18);
     textSize(fz(FS.S));textStyle(NORMAL);text(p[1],x+12,y+34,sw-24,14);
@@ -1016,7 +1060,7 @@ function drawColor(cw,ch,dark){
   ts.forEach((t,i)=>{
     let x=PAD+(i%tCols)*(tw+4), y=cy+floor(i/tCols)*(th+4);
     fill(t[1]);noStroke();rect(x,y,tw,th,2);
-    fill(i===1||i===4||i===8?color(...BLK,190):color(...WHT,220));textSize(fz([8,10]));textStyle(BOLD);textAlign(LEFT,TOP);
+    fill(i===1||i===3||i===4||i===5?color(...BLK,190):color(...WHT,220));textSize(fz([8,10]));textStyle(BOLD);textAlign(LEFT,TOP);
     text(t[0],x+8,y+8,tw-12,12);
     textStyle(NORMAL);text(t[1],x+8,y+24,tw-12,12);
   });
@@ -1070,7 +1114,7 @@ function drawTypo(cw,ch,dark){
   let tCardH=max(116,max(...typeCards.map(t=>tH(t[2],tW-28,fz([10,12]),1.35)))+68);
   typeCards.forEach((t,i)=>{
     let x=PAD+(i%tCols)*(tW+gap), y=cy+floor(i/tCols)*(tCardH+gap);
-    fill(i===0?color(...RED,28):color(...BLK,8));noStroke();rect(x,y,tW,tCardH,3);
+    fill(...BLK,8);noStroke();rect(x,y,tW,tCardH,3);
     fill(i===0?color(...RED):color(...BLK));textSize(fz([13,18]));textStyle(BOLD);textAlign(LEFT,TOP);
     text(t[0],x+14,y+14,tW-28,20);
     fill(...BLK,190);textSize(fz([10,12]));textStyle(BOLD);
@@ -1166,7 +1210,6 @@ function drawImagery(cw,ch,dark){
     translate(x+rW-62,y+rH-58);
     if(r[2]==='icon'){
       if(imgLogo3){tint(255,150);image(imgLogo3,-6,-8,52,52);noTint();}
-      stroke(...WHT,120);strokeWeight(3);noFill();arc(22,20,42,42,PI*0.15,PI*0.78);
     }else if(r[2]==='texture'){
       stroke(...RED,150);strokeWeight(4);noFill();beginShape();
       for(let j=0;j<6;j++)curveVertex(j*12,sin(j*1.2+frameCount*0.02)*14);
@@ -1193,22 +1236,40 @@ function drawImagery(cw,ch,dark){
   });
   cy+=ceil(logoUse.length/useCols)*(useH+8)+28;
 
+  lbl(lang==='cn'?'界面图标场景':'INTERFACE ICON SCENES',PAD,cy,dark); cy+=18;
+  let sceneStack=[
+    [imgScene1,lang==='cn'?'作品入口按钮场景':'Portfolio Entry Button Scene'],
+    [imgScene2,lang==='cn'?'联系图标场景':'Contact Icon Scene'],
+    [imgScene3,lang==='cn'?'付款图标场景':'Payment Icon Scene'],
+  ];
+  sceneStack.forEach(item=>{
+    cy+=drawAssetStackItem(item[0],item[1],PAD,cy,cw-PAD*2,dark,{maxW:isMobile?cw-PAD*2:680,maxH:isMobile?240:360});
+  });
+
   lbl(T('bannerLbl'),PAD,cy-14,dark);
   if(imgBanner){
-    let bh=isMobile?130:min((cw-PAD*2)*0.22,180);
-    containImage(imgBanner,PAD,cy,cw-PAD*2,bh);
-    cy+=bh+28;
+    cy+=drawAssetStackItem(imgBanner,T('bannerLbl'),PAD,cy,cw-PAD*2,dark,{maxW:isMobile?cw-PAD*2:900,maxH:320});
   }
 
-  if(imgMk5){
-    let mw=isMobile?cw-PAD*2:min((cw-PAD*2)*0.62,620);
-    let mh=min(mw*0.72,isMobile?250:430);
-    containImage(imgMk5,PAD,cy,mw,mh);
-    if(!isMobile&&imgMk4){
-      let sx=PAD+mw+gap, sw=cw-PAD-sx, sh=mh;
-      containImage(imgMk4,sx,cy,sw,sh);
-    }
-  }
+  let showcase=[
+    [imgMk5,lang==='cn'?'海报环境 / 竖幅':'Poster Environment / Vertical'],
+    [imgMk4,lang==='cn'?'空间招牌 / 方形标志':'Spatial Signage / Square Mark'],
+    [imgMk2,lang==='cn'?'户外广告 / 横向锁定':'Outdoor Billboard / Horizontal Lockup'],
+  ];
+  showcase.forEach((item,i)=>{
+    let img=item[0];
+    if(!img) return;
+    let wide=img.width/img.height>1.2;
+    cy+=drawAssetStackItem(
+      img,
+      item[1],
+      PAD,
+      cy,
+      cw-PAD*2,
+      dark,
+      {maxW:isMobile?cw-PAD*2:(wide?760:520),maxH:isMobile?300:460}
+    );
+  });
 }
 
 // ════════════════════════════════════════════════════════════
@@ -1393,6 +1454,20 @@ function spawnBurst(bx,by){
   }
 }
 
+function spawnRibbonBurst(bx,by){
+  for(let i=0;i<16;i++){
+    let angle=random(-PI*0.95,-PI*0.05),speed=random(5,13);
+    let col=CONF_COLS[floor(random(CONF_COLS.length))];
+    let c={
+      kind:'ribbon',x:bx,y:by,vx:cos(angle)*speed,vy:sin(angle)*speed-random(1,4),
+      rot:random(TWO_PI),rotV:random(-0.06,0.06),col,a:255,burst:true,life:1.0,grav:0.22,
+      segs:6,segLen:random(9,15),waveAmp:random(5,11),waveSpd:random(0.035,0.07),
+      waveOff:random(TWO_PI),lw:random(4.2,7.2)
+    };
+    burstConf.push(c);
+  }
+}
+
 function drawParticle(c){
   if(c.kind==='dot'){fill(c.col[0],c.col[1],c.col[2],c.a);noStroke();circle(c.x,c.y,(c.r||3)*2);}
   else if(c.kind==='strip'){push();translate(c.x,c.y);rotate(c.rot);fill(c.col[0],c.col[1],c.col[2],c.a);noStroke();rectMode(CENTER);rect(0,0,c.w||6,c.h||3,2);pop();}
@@ -1537,6 +1612,10 @@ function mouseClicked(){
   if(!chatOpen && window._hitZones){
     for(let z of window._hitZones){
       if(mouseX>=z.x&&mouseX<=z.x+z.w&&mouseY>=z.y&&mouseY<=z.y+z.h){
+        if(z.key&&z.key.startsWith('download_logo')){
+          downloadAsset(z.key.replace('download_','')+'.png');
+          return false;
+        }
         if(z.key==='hero_cta') targetScroll=sections[1].y;
         cardFlash[z.key]=55; spawnBurst(mouseX,mouseY); return false;
       }
