@@ -1,0 +1,1364 @@
+// ═══════════════════════════════════════════════════════════
+//  CLAIRFLAME STUDIO — Brand Guidelines v8
+//  Y-cursor layout · All bugs fixed · Mockups integrated
+// ═══════════════════════════════════════════════════════════
+
+// ── COLORS ──────────────────────────────────────────────────
+const NAV_BG  = [12,  12,  12];
+const C_BG    = [110, 180, 82];   // #6eb452
+const C_DARK  = [8,   18,  5 ];
+const C_CARD   = [80,  136, 52];
+const C_SUBTLE = [94,  152, 64];   // subtle card on green
+const C_YELLOW = [255, 220,  0 ];  // flash yellow
+const RED     = [231, 20,  34];
+const BLK     = [14,  14,  14];
+const WHT     = [248, 248, 248];
+const RULE_G  = [0,0,0,45];
+const RULE_D  = [255,255,255,18];
+const CONF_COLS=[
+  [231,20,34],[255,215,0],[255,105,180],
+  [0,200,255],[255,140,0],[180,80,220],
+  [110,180,82],[255,255,255],[106,34,35]
+];
+
+// ── IMAGES ──────────────────────────────────────────────────
+let imgLogo1,imgLogo2,imgLogo3,imgBanner,imgPoster;
+let imgMk1,imgMk2,imgMk3,imgMk4,imgMk5;
+
+// ── LAYOUT ──────────────────────────────────────────────────
+let navW=240, PAD=58, isMobile=false;
+let mouseEaseX=0, mouseEaseY=0;
+// Font size ranges [min,max] — clamped by fz()
+const FS={D:[44,76],T:[17,28],B:[13,15],S:[9,11]};
+const GROUPS=[
+  'Foundation','Foundation','Foundation','Foundation',
+  'Visual System','Visual System','Visual System',
+  'Application','Application'
+];
+
+// ── LANGUAGE ────────────────────────────────────────────────
+let lang='en';
+const TX={en:{
+  guideline:'BRAND GUIDELINES', sname:'CLAIRFLAME STUDIO',
+  s0:'Introduction',s1:'Mission & Vision',s2:'Personality',
+  s3:'Core Values',s4:'Logo',s5:'Typography',s6:'Imagery',s7:'Voice',s8:'Contact',
+  tagline:'Artful, kinetic sculpture for brands.',
+  heroBody:'This guide defines the visual language, tone,\nand behaviors that shape Clairflame across\nevery touchpoint.',
+  explore:'EXPLORE GUIDELINES  →',
+  cat0:'FOUNDATION',cat0d:'Core values, mission,\nand brand story.',
+  cat1:'VISUAL SYSTEM',cat1d:'Logo, color, typography\nand layout.',
+  cat2:'APPLICATION',cat2d:'Examples, templates\nand best practices.',
+  eye1:'01 — BRAND STORY',
+  missionQ:'"To transform brand identity into an\nexperience that moves, reacts, and\nleaves a lasting impression."',
+  mLabel:'MISSION',vLabel:'VISION',
+  mText:'To transform brand identity into an experience that moves, reacts, and leaves a lasting impression.',
+  vText:'A visual culture where branding exists beyond static surfaces — part of space, motion, and human interaction.',
+  mantra:'MOTION · RHYTHM · TENSION · CRAFT · NARRATIVE · ENERGY',
+  mantraQ:'"Artful, kinetic sculpture for brands."',
+  pulseLbl:'BRAND PULSE',
+  pulseHint:'Move the cursor across the bars to change the energy map.',
+  pulseStats:[
+    ['MOTION INDEX','86','Identity should feel alive before it explains itself.'],
+    ['RECALL BEAT','04','Four seconds to create a visual memory.'],
+    ['SYSTEM RANGE','09','Guidelines scale from icon to environment.'],
+  ],
+  processLbl:'EXPERIENCE PATH',
+  processSteps:['Encounter','React','Remember','Return'],
+  eye2:'01.02 — BRAND PERSONALITY',
+  pTitle:'SHARP.\nKINETIC.\nALIVE.',
+  traits:[
+    {n:'KINETIC',d:'Every mark breathes. Visual systems are living animations — always in motion, always reactive.'},
+    {n:'SHARP',d:'Precise geometry, clean silhouettes, zero excess. The studio structures, never decorates.'},
+    {n:'THEATRICAL',d:'Brand presence is performance. Identities built to command attention in space and time.'},
+    {n:'PLAYFUL',d:'Wit and experimentation underpin every project. Bold choices with a knowing, irreverent edge.'},
+  ],
+  pills:['KINETIC','SHARP','THEATRICAL','EXPERIMENTAL','PLAYFUL','BOLD','RHYTHMIC','PERFORMATIVE'],
+  eye3:'01.03 — CORE VALUES',
+  vals:[
+    {n:'MOTION',d:'Every identity is a living system. Graphics breathe, move, and evolve — never static.'},
+    {n:'RHYTHM',d:'Visual elements follow an internal cadence — a pulse that gives the brand energy and timing.'},
+    {n:'TENSION',d:'Controlled friction between form, color, and space creates the drama we design toward.'},
+    {n:'CRAFT',d:'Every mark is intentional. Sharp forms, precise proportions, deliberate color choices.'},
+    {n:'NARRATIVE',d:'Brands are stories told through shape and movement. Clairflame brings sculptural clarity.'},
+    {n:'ENERGY',d:'Raw creative energy in every project — alive, theatrical, worth remembering.'},
+  ],
+  eye4:'02 — LOGO',l4title:'Logo Lockups',
+  l4body:'Three approved mark configurations. Always reproduce from approved files — never redraw.',
+  lLockups:[
+    {t:'FLAT RED',d:'Primary. On white or dark backgrounds.'},
+    {t:'OUTLINED',d:'High-contrast + small print sizes.'},
+    {t:'WHITE MARK',d:'Reverse. Dark backgrounds only.'},
+  ],
+  clearLbl:'CLEAR SPACE RULE',
+  clearTxt:'Maintain clear space equal to the height of "C" on all sides.\nDigital minimum: 120px wide  ·  Print minimum: 30mm.',
+  doLbl:'✓  DO',dontLbl:"×  DON'T",
+  dos:['Use on approved backgrounds','Maintain clear space on all sides','Scale proportionally — never distort','Reproduce from master art files'],
+  donts:['Stretch, rotate, or skew the mark','Place on busy or low-contrast backgrounds','Redraw or recreate the mascot form','Add shadows, glows, or effects'],
+  inContextLbl:'IN CONTEXT',
+  eye5:'03 — TYPOGRAPHY',
+  typoCaption:'Primary Display · Barlow Condensed Black · 900',
+  typoBodyCaption:'Body Text — Barlow Light · 300',
+  hierLbl:'TYPEFACE HIERARCHY',
+  hierRows:[
+    ['Display','Barlow Condensed Black','900','44–76px','Hero, posters, section headers'],
+    ['Title','Barlow Condensed Bold','700','17–28px','Card titles, callouts, nav'],
+    ['Body','Barlow Regular','400','13–15px','Paragraphs, UI labels, captions'],
+    ['Mono','Space Mono','400','9–11px','Labels, hex codes, eyebrows'],
+  ],
+  fallbackLbl:'WEB-SAFE FALLBACKS',
+  fallbackTxt:'Barlow Condensed → Arial Narrow / Impact\nBarlow Regular → Arial / Helvetica Neue\nSpace Mono → Courier New',
+  eye6:'04 — IMAGERY',i6title:'Illustration\n& Imagery',
+  i6body:'Clairflame visual direction emphasizes kinetic energy, bold forms, and theatrical staging.',
+  artLbl:'ILLUSTRATION / ART DIRECTION',
+  artTxt:'Flat-yet-energetic style. Bold outlines, saturated palettes, and movement baked into every element.',
+  mascotLbl:'MASCOT — EXPRESSION STATES',
+  mascotTxt:'Five approved expression states for different brand contexts. Reproduce from approved artwork only.',
+  photoLbl:'PHOTOGRAPHY DIRECTION',
+  photoTxt:'High-contrast, directional. Motion blur, strong shadows, dramatic angles. Avoid flat or pastel photography.',
+  bannerLbl:'ENVIRONMENTAL GRAPHICS / BANNER',
+  eye7:'05 — VOICE & TONE',
+  voiceQ:'"Sharp but never cold.\nExperimental but never inaccessible."',
+  tones:[
+    {n:'SHARP',d:'Get to the point. No filler, no padding. Every sentence earns its place.'},
+    {n:'KINETIC',d:'Active voice, strong verbs, dynamic rhythm. Writing should feel like it moves.'},
+    {n:'THEATRICAL',d:"Don't be afraid of a dramatic beat. Clairflame commands attention."},
+    {n:'PLAYFUL',d:"Wit is welcome. Personality shows — never at the cost of clarity."},
+  ],
+  soundLbl:'SOUND LIKE THIS',notLbl:'NOT LIKE THIS',
+  dos2:['Artful, kinetic sculpture for brands.','Brands that move. Identities that last.',"We don't make logos. We build systems.",'Sharp forms. Controlled energy. Real presence.'],
+  donts2:["We are a creative agency that helps brands.","Our passionate team delivers results.",'Innovative solutions for modern businesses.',"Leveraging storytelling to drive engagement."],
+  eye8:'CONTACT',
+  contactSub:"Start a conversation. Let's build\nsomething that moves.",
+  addr:'123 Creative District, Brooklyn, NY 11201',
+  email:'hello@clairflame.studio',
+  phone:'+1 (718) 555-0192',
+  social:'@clairflame_studio',
+  copyright:'© 2026 Clairflame Studio. All rights reserved.',
+},cn:{
+  guideline:'品牌规范',sname:'CLAIRFLAME 工作室',
+  s0:'介绍',s1:'使命与愿景',s2:'品牌个性',
+  s3:'核心价值',s4:'标志规范',s5:'字体排印',s6:'视觉素材',s7:'语气声调',s8:'联系我们',
+  tagline:'为品牌创造艺术动态雕塑。',
+  heroBody:'本指南定义了视觉语言、语气和行为规范，\n塑造 Clairflame 在每个接触点的品牌体验。',
+  explore:'探索品牌规范  →',
+  cat0:'基础系统',cat0d:'核心价值、使命\n与品牌故事。',
+  cat1:'视觉系统',cat1d:'标志、色彩、字体\n与版式设计。',
+  cat2:'应用规范',cat2d:'示例、模板\n与最佳实践。',
+  eye1:'01 — 品牌故事',
+  missionQ:'"将品牌形象转化为\n一种能够移动、反应\n并留下深刻印象的体验。"',
+  mLabel:'使命',vLabel:'愿景',
+  mText:'将品牌形象转化为一种能够移动、反应并留下深刻印象的体验。',
+  vText:'建立一种超越静态表面的视觉文化——成为空间、运动与人互动的一部分。',
+  mantra:'运动 · 节奏 · 张力 · 工艺 · 叙事 · 能量',
+  mantraQ:'"为品牌创造艺术动态雕塑。"',
+  pulseLbl:'品牌动能',
+  pulseHint:'移动鼠标经过节奏柱，观察能量图谱变化。',
+  pulseStats:[
+    ['运动指数','86','品牌需要先被感受到，再被解释。'],
+    ['记忆节拍','04','用四秒制造一次视觉记忆点。'],
+    ['系统范围','09','从图标到空间环境都保持一致。'],
+  ],
+  processLbl:'体验路径',
+  processSteps:['遇见','反应','记住','回到品牌'],
+  eye2:'01.02 — 品牌个性',
+  pTitle:'锋利。\n动感。\n鲜活。',
+  traits:[
+    {n:'动感',d:'每一个标记都有呼吸。视觉系统是活的动画——始终运动，始终反应。'},
+    {n:'锋利',d:'精确的几何形态，干净的轮廓，零多余。工作室构建结构，从不装饰。'},
+    {n:'戏剧性',d:'品牌存在即表演。构建能在空间与时间中引人注目的身份标识。'},
+    {n:'趣味性',d:'每个项目都蕴含机智与实验精神。大胆的选择，带着一丝不羁。'},
+  ],
+  pills:['动感','锋利','戏剧性','实验性','趣味性','大胆','节奏感','表演性'],
+  eye3:'01.03 — 核心价值',
+  vals:[
+    {n:'运动',d:'每一个品牌身份都是活的系统。图形呼吸、运动、进化——从不静止。'},
+    {n:'节奏',d:'视觉元素遵循内在节拍——赋予品牌能量、时机与令人难忘的存在感。'},
+    {n:'张力',d:'形态、色彩与空间之间的可控摩擦制造戏剧性，我们在秩序与混沌边缘设计。'},
+    {n:'工艺',d:'每一个标记都是有意为之。锋利的形态、精确的比例、审慎的色彩选择。'},
+    {n:'叙事',d:'品牌是通过形态与运动讲述的故事。Clairflame 带来雕塑般的清晰叙事。'},
+    {n:'能量',d:'每个项目注入原始创意能量——让作品感觉鲜活、戏剧化、值得铭记。'},
+  ],
+  eye4:'02 — 标志规范',l4title:'标志锁定格式',
+  l4body:'三种批准的标志配置。始终从原始文件复现——切勿重新绘制。',
+  lLockups:[
+    {t:'纯红版',d:'标准版。白色或深色背景首选。'},
+    {t:'描边版',d:'高对比度与小尺寸印刷。'},
+    {t:'白色版',d:'反转版。仅用于深色背景。'},
+  ],
+  clearLbl:'安全间距规则',
+  clearTxt:'所有侧面保持等于字母"C"高度的安全间距。\n数字最小尺寸：宽120px  ·  印刷最小尺寸：宽30mm。',
+  doLbl:'✓  正确用法',dontLbl:'×  禁止用法',
+  dos:['用于批准的背景上','保持所有侧面安全间距','等比缩放，切勿变形','从原始文件复现标志'],
+  donts:['拉伸、旋转或倾斜标志','放置在复杂低对比度背景','重新绘制或再创作吉祥物','添加阴影、发光或特效'],
+  inContextLbl:'实际应用',
+  eye5:'03 — 字体排印',
+  typoCaption:'主显示字体 · Barlow Condensed Black · 900字重',
+  typoBodyCaption:'正文字体 — Barlow Light · 300字重',
+  hierLbl:'字体层级规范',
+  hierRows:[
+    ['展示级','Barlow Condensed Black','900','44–76px','主标题、海报、章节标题'],
+    ['标题级','Barlow Condensed Bold','700','17–28px','卡片标题、标注'],
+    ['正文级','Barlow Regular','400','13–15px','段落、界面标签'],
+    ['等宽级','Space Mono','400','9–11px','标签、代码、眉标'],
+  ],
+  fallbackLbl:'网页安全备用字体',
+  fallbackTxt:'Barlow Condensed → 微软雅黑 / Arial Narrow\nBarlow Regular → 苹方 / Helvetica Neue\nSpace Mono → Courier New',
+  eye6:'04 — 视觉素材',i6title:'插图与视觉素材',
+  i6body:'Clairflame 视觉方向强调动态能量、大胆形态与戏剧性舞台感。',
+  artLbl:'插图 / 美术指导',
+  artTxt:'扁平而富有活力的风格，粗轮廓线，饱和调色板，运动感融入每一个元素。',
+  mascotLbl:'吉祥物 — 表情状态',
+  mascotTxt:'五种批准的表情状态，适用于不同品牌场景。始终从原始文件复现，切勿修改。',
+  photoLbl:'摄影方向',
+  photoTxt:'高对比度、有方向性。运动模糊、强烈阴影、戏剧性角度。避免平淡或粉彩色调。',
+  bannerLbl:'环境图形 / 横幅',
+  eye7:'05 — 语气与声调',
+  voiceQ:'"锋利但不冷漠。\n实验性但不晦涩。"',
+  tones:[
+    {n:'锋利',d:'直击要点。无冗余，无填充。每一句话都要赢得它的位置。'},
+    {n:'动感',d:'主动语态，有力动词，动态节奏。文字应该感觉像在移动。'},
+    {n:'戏剧性',d:'不要害怕戏剧性的节拍。Clairflame 的作品能够命令注意力。'},
+    {n:'趣味性',d:'欢迎机智。个性展现——但绝不以牺牲清晰度为代价。'},
+  ],
+  soundLbl:'应该这样说',notLbl:'避免这样说',
+  dos2:['为品牌创造艺术动态雕塑。','运动的品牌。持久的身份。','我们不制作标志，我们构建系统。','锋利的形态。可控的能量。真实的存在。'],
+  donts2:['我们是一家帮助品牌的创意机构。','我们充满激情的团队交付成果。','为现代企业提供创新解决方案。','通过讲故事推动参与度。'],
+  eye8:'联系我们',
+  contactSub:'开始对话。\n让我们共同打造会移动的东西。',
+  addr:'美国纽约布鲁克林创意区123号，邮编11201',
+  email:'hello@clairflame.studio',
+  phone:'+1 (718) 555-0192',
+  social:'@clairflame_studio',
+  copyright:'© 2026 Clairflame Studio. 保留所有权利。',
+}};
+function T(k){return TX[lang][k]||TX.en[k]||k;}
+
+// ── SCROLL ──────────────────────────────────────────────────
+let scrollY=0,targetScroll=0;
+const EASE=0.15;
+
+// ── SECTIONS ────────────────────────────────────────────────
+let sections=[],totalH=0,activeSec=0;
+
+// ── NAV ─────────────────────────────────────────────────────
+let hoveredNav=-1,lhEN=false,lhCN=false;
+const NAV_LH=38,NAV_LS=198;
+
+// ── CONFETTI ────────────────────────────────────────────────
+let ambConf=[],burstConf=[];
+const AMB_N=24;
+
+// ── CURSOR ──────────────────────────────────────────────────
+let trail=[];
+
+// ── CHAT — all state global to avoid ReferenceError ─────────
+let chatOpen=false,chatActiveQ=-1;
+let cardFlash={};  // "key_i" -> frames remaining for yellow flash
+let chatHoverBtn=false,chatHoverClose=false,chatHoverQ=-1;
+
+const CHAT_QA={
+en:[
+  {q:'What services do you offer?',a:'Brand identity, logo systems, motion branding, visual guidelines, and creative direction for startups and studios.'},
+  {q:'How do I start a project?',a:'Email hello@clairflame.studio with your brief, timeline, and budget. We\'ll reply within 2 business days.'},
+  {q:'What is your pricing?',a:'Brand identity packages from $4,800. Full guideline systems from $12,000. Custom quotes available.'},
+  {q:'How long does a project take?',a:'Logo + identity system: 4–6 weeks. Full brand guidelines: 8–12 weeks. Rush timelines on request.'},
+  {q:'Can I see your portfolio?',a:'Visit clairflame.studio/portfolio or follow @clairflame_studio on Instagram for our latest work.'},
+],
+cn:[
+  {q:'你们提供哪些服务？',a:'品牌形象设计、标志系统、动态品牌、视觉规范以及针对初创公司的创意指导服务。'},
+  {q:'如何开始一个项目？',a:'发送邮件至 hello@clairflame.studio，简述品牌、时间节点和预算，2个工作日内回复。'},
+  {q:'费用是多少？',a:'品牌形象套餐起价 $4,800，完整品牌规范系统起价 $12,000。欢迎单独咨询报价。'},
+  {q:'项目需要多长时间？',a:'标志+形象系统4–6周，完整品牌规范8–12周。如需加急可单独安排。'},
+  {q:'可以看你们的作品案例吗？',a:'访问 clairflame.studio/portfolio，或在 Instagram 关注 @clairflame_studio 查看最新作品。'},
+]};
+
+// ════════════════════════════════════════════════════════════
+//  PRELOAD
+// ════════════════════════════════════════════════════════════
+function preload(){
+  imgLogo1=loadImage('logo1.png');
+  imgLogo2=loadImage('logo2.png');
+  imgLogo3=loadImage('logo3.png');
+  imgBanner=loadImage('banner.jpg');
+  imgPoster=loadImage('poster.jpg');
+  imgMk1=loadImage('mockup1.jpg');   // business cards
+  imgMk2=loadImage('mockup2.jpg');   // billboard
+  imgMk3=loadImage('mockup3.png');   // app icon phone
+  imgMk4=loadImage('mockup4.jpg');   // signage
+  imgMk5=loadImage('mockup5.png');   // poster wall
+}
+
+// ════════════════════════════════════════════════════════════
+//  SETUP
+// ════════════════════════════════════════════════════════════
+function setup(){
+  createCanvas(windowWidth,windowHeight);
+  textFont('Arial');
+  computeLayout();
+  buildSections();
+  for(let i=0;i<AMB_N;i++) ambConf.push(makeAmb(true));
+}
+
+function computeLayout(){
+  isMobile=width<640;
+  navW=isMobile?0:240;
+  PAD=isMobile?20:58;
+}
+
+function buildSections(){
+  let m=isMobile;
+  // heights are generously large — Y cursor prevents overlap within sections
+  sections=[
+    {key:'s0',h:m?920:820, dark:true, fn:drawHero},
+    {key:'s1',h:m?700:600,dark:false,fn:drawMission},
+    {key:'s2',h:m?980:820,dark:false,fn:drawPersonality},
+    {key:'s3',h:m?700:620, dark:false,fn:drawValues},
+    {key:'s4',h:m?1380:1120,dark:true,fn:drawLogo},
+    {key:'s5',h:m?900:780, dark:false,fn:drawTypo},
+    {key:'s6',h:m?1680:1460,dark:true, fn:drawImagery},
+    {key:'s7',h:m?760:650, dark:false,fn:drawVoice},
+    {key:'s8',h:m?340:300, dark:true, fn:drawContact},
+  ];
+  let y=0;
+  sections.forEach(s=>{s.y=y;y+=s.h;});
+  totalH=y;
+}
+
+// ── font size helper ─────────────────────────────────────────
+function fz(pair){
+  let t=constrain(map(width-navW,340,1400,0,1),0,1);
+  return lerp(pair[0],pair[1],t);
+}
+
+function easeOutCubic(t){return 1-pow(1-t,3);}
+
+// ── measure wrapped text height (Y cursor key helper) ────────
+// Returns estimated pixel height of text(str, x, y, maxW)
+function tH(str,maxW,sz,lineSpacing){
+  if(!str||maxW<=0) return 0;
+  let s=sz||fz(FS.B), ls=lineSpacing||1.38;
+  return wrapLines(str,maxW,s).length*s*ls;
+}
+
+function wrapLines(str,maxW,sz){
+  if(!str) return [''];
+  textSize(sz||fz(FS.B));
+  let out=[];
+  str.split('\n').forEach(seg=>{
+    if(seg===''){out.push('');return;}
+    let words=/[\u4e00-\u9fff]/.test(seg)?seg.split(''):seg.split(/(\s+)/);
+    let line='';
+    words.forEach(part=>{
+      let next=line+part;
+      if(line&&textWidth(next)>maxW){
+        out.push(line.trimEnd());
+        line=part.trimStart();
+      }else{
+        line=next;
+      }
+    });
+    if(line) out.push(line.trimEnd());
+  });
+  return out.length?out:[''];
+}
+
+function drawWrapped(str,x,y,maxW,dark,sz,style,ls,alpha){
+  let s=sz||fz(FS.B), leading=s*(ls||1.38);
+  fill(...fg(dark),alpha===undefined?(dark?175:215):alpha);
+  textSize(s);textStyle(style||NORMAL);textAlign(LEFT,TOP);
+  wrapLines(str,maxW,s).forEach((line,i)=>text(line,x,y+i*leading));
+  return y+tH(str,maxW,s,ls||1.38);
+}
+
+// ── fit text to exact width ──────────────────────────────────
+function fitText(str,targetW,maxSz){
+  textStyle(BOLD);
+  let s=12;
+  let lim=maxSz||300;
+  while(s<lim){
+    textSize(s);
+    if(textWidth(str)>=targetW) break;
+    s+=2;
+  }
+  return max(10,s-2);
+}
+
+// ════════════════════════════════════════════════════════════
+//  DRAW — fixed layer order so confetti is always visible
+// ════════════════════════════════════════════════════════════
+function draw(){
+  scrollY=lerp(scrollY,targetScroll,EASE);
+  mouseEaseX=lerp(mouseEaseX,mouseX,0.18);
+  mouseEaseY=lerp(mouseEaseY,mouseY,0.18);
+  background(...C_DARK);
+  let cw=width-navW;
+
+  // Reset hit zones before section drawing so clickable cards remain live.
+  if(!window._hitZones) window._hitZones=[];
+  else window._hitZones.length=0;
+
+  // LAYER 1: section backgrounds + content
+  push();
+  translate(navW,-scrollY);
+  sections.forEach((s,i)=>{
+    fill(...(s.dark?C_DARK:C_BG));noStroke();rect(0,s.y,cw,s.h);
+    let inView=s.y+s.h>scrollY-80&&s.y<scrollY+height+80;
+    if(inView){
+      window._drawOffY=s.y;
+      let reveal=easeOutCubic(constrain((scrollY+height-s.y)/(height*0.78),0,1));
+      push();translate(0,s.y+lerp(18,0,reveal));s.fn(cw,s.h,s.dark);drawSectionAnchor(i,cw,s.dark);pop();
+    }
+    // Softer separator between sections
+    stroke(180,180,180,12);strokeWeight(1);
+    line(0,s.y+s.h,cw,s.y+s.h);noStroke();
+  });
+  pop();
+
+  // LAYER 2: ambient confetti — AFTER sections so it's visible
+  drawAmbConfetti();
+
+  // LAYER 3: nav (on top of confetti)
+  if(!isMobile){updateNavHover();drawNav();}
+  else drawMobileHeader();
+
+  // LAYER 4: polish overlays + burst confetti
+  drawGlobalOverlay();
+  drawBurstConfetti();
+
+  // LAYER 5: chat widget
+  drawChat();
+
+  // LAYER 6: cursor
+  if(!isMobile)drawCursor();
+
+  // active section tracker
+  for(let i=sections.length-1;i>=0;i--){
+    if(sections[i].y<=scrollY+height*0.4){activeSec=i;break;}
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  SHARED DRAW HELPERS
+// ════════════════════════════════════════════════════════════
+function fg(d){return d?WHT:BLK;}
+function ey(txt,x,y){fill(...RED);textSize(fz(FS.S));textStyle(NORMAL);textAlign(LEFT,TOP);text(txt,x,y);}
+function lbl(txt,x,y,d){fill(d?color(255,255,255,80):color(14,14,14,100));textSize(fz(FS.S));textStyle(NORMAL);textAlign(LEFT,TOP);text(txt.toUpperCase(),x,y);}
+function hr(y,cw,d){let rc=d?RULE_D:RULE_G;stroke(rc[0],rc[1],rc[2],rc[3]||255);strokeWeight(1);line(PAD,y,cw-PAD,y);noStroke();}
+function card(x,y,w,h,col){fill(...(col||C_CARD));noStroke();rect(x,y,w,h,3);}
+
+function coverImage(img,x,y,w,h){
+  if(!img) return;
+  let ir=img.width/img.height, br=w/h;
+  let sx=0,sy=0,sw=img.width,sh=img.height;
+  if(ir>br){sw=img.height*br;sx=(img.width-sw)/2;}
+  else{sh=img.width/br;sy=(img.height-sh)/2;}
+  image(img,sx,sy,sw,sh,x,y,w,h);
+}
+
+function containImage(img,x,y,w,h){
+  if(!img) return;
+  let ir=img.width/img.height, br=w/h;
+  let dw=w,dh=h;
+  if(ir>br) dh=w/ir;
+  else dw=h*ir;
+  image(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+}
+
+function drawGlobalOverlay(){
+  let cw=width-navW;
+  let p=constrain(targetScroll/max(1,totalH-height),0,1);
+  noFill();
+  for(let i=0;i<7;i++){
+    stroke(0,0,0,8-i);strokeWeight(24+i*18);
+    rect(navW-4+i*2,-6,width-navW+8-i*4,height+12,0);
+  }
+  noStroke();
+  if(!isMobile){
+    fill(...RED);rect(navW,height-3,cw*p,3);
+    fill(255,255,255,38);rect(navW+cw*p,height-8,1,8);
+    drawSectionLocator(cw,p);
+  }else{
+    fill(...RED);rect(0,54,width*p,2);
+    drawSectionLocator(cw,p);
+  }
+}
+
+function drawSectionLocator(cw,p){
+  let n=activeSec+1, total=sections.length;
+  let title=T('s'+activeSec).toUpperCase();
+  let group=groupLabel(activeSec);
+  let x=isMobile?14:navW+22, y=isMobile?64:16;
+  let w=isMobile?width-28:min(420,cw-44);
+  let h=isMobile?36:40;
+  fill(8,18,5,isMobile?210:180);noStroke();rect(x,y,w,h,2);
+  stroke(255,255,255,18);strokeWeight(1);noFill();rect(x,y,w,h,2);noStroke();
+  fill(...RED);rect(x,y,3,h,1);
+  fill(...RED);textSize(isMobile?9:10);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(nf(n,2)+' / '+nf(total,2),x+12,y+7);
+  fill(...WHT);textSize(isMobile?12:13);textStyle(BOLD);
+  text(title,x+72,y+6,w-146,14);
+  fill(255,255,255,82);textSize(isMobile?8:9);textStyle(NORMAL);
+  text(group.toUpperCase(),x+72,y+22,w-146,10);
+  let railX=x+w-70, railY=y+h/2;
+  fill(255,255,255,30);rect(railX,railY,50,2,1);
+  fill(...RED);rect(railX,railY,50*p,2,1);
+}
+
+function groupLabel(idx){
+  if(lang==='cn'){
+    if(idx<4) return '基础系统';
+    if(idx<7) return '视觉系统';
+    return '应用规范';
+  }
+  return GROUPS[idx]||'Guidelines';
+}
+
+function drawSectionAnchor(idx,cw,dark){
+  if(isMobile) return;
+  let tag=T('s'+idx).toUpperCase();
+  let num=nf(idx+1,2);
+  let x=cw-PAD-152, y=54;
+  fill(...(dark?WHT:BLK),dark?46:34);noStroke();rect(x,y,152,34,2);
+  fill(...RED,190);textSize(9);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(num,x+12,y+7);
+  fill(...(dark?WHT:BLK),dark?125:110);textSize(9);textStyle(BOLD);
+  text(tag,x+42,y+7,96,12);
+  stroke(...RED,95);strokeWeight(1);line(x+12,y+26,x+140,y+26);noStroke();
+}
+
+// ── register a clickable hit zone (screen coords) ───────────
+function regHit(key,lx,ly,lw,lh){
+  // ly is section-local Y; convert to screen Y
+  // called inside translate(navW,-scrollY) translate(0,s.y) context
+  // We need absolute screen coords. Use a global offset tracker.
+  if(!window._hitZones) window._hitZones=[];
+  // _drawOffsetY is set before each section draw
+  let sy=(window._drawOffY||0)-scrollY;
+  window._hitZones.push({key,x:navW+lx,y:sy+ly,w:lw,h:lh});
+}
+
+// ── draw text and return next Y (Y cursor advance) ───────────
+function drawText(str,x,y,maxW,dark,sz,style,ls){
+  return drawWrapped(str,x,y,maxW,dark,sz,style,ls);
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: HERO
+// ════════════════════════════════════════════════════════════
+function drawHero(cw,ch,dark){
+  stroke(255,255,255,5);strokeWeight(1);
+  for(let x=0;x<cw;x+=60)line(x,0,x,ch);
+  for(let y=0;y<ch;y+=60)line(0,y,cw,y);
+  noStroke();
+
+  if(!isMobile&&imgBanner){
+    let px=cw*0.56, py=0, pw=cw*0.44, ph=ch;
+    tint(255,120);coverImage(imgBanner,px,py,pw,ph);noTint();
+    fill(...C_DARK,145);rect(px,py,pw,ph);
+    for(let i=0;i<6;i++){
+      fill(255,255,255,8);rect(px+34+i*46,0,1,ph);
+    }
+  }
+
+  // mascot + rings (right side)
+  let parX=map(mouseEaseX-navW,0,max(1,cw),-18,18,true);
+  let parY=map(mouseEaseY,0,max(1,height),-12,12,true);
+  let mx=(isMobile?cw*0.5:cw*0.72)+parX, my=ch*(isMobile?0.22:0.44)+parY;
+  let ms=isMobile?min(cw*0.46,150):min(cw*0.25,225);
+  let t=frameCount*0.008;
+  for(let i=1;i<=3;i++){
+    let prog=((t+i*(TWO_PI/3))%TWO_PI)/TWO_PI;
+    stroke(...RED,lerp(170,0,prog));strokeWeight(2);noFill();
+    circle(mx,my,lerp(ms*0.9,ms*2.2,prog)*2);
+  }
+  noStroke();
+  if(imgLogo3){imageMode(CENTER);tint(255);image(imgLogo3,mx,my,ms*1.05,ms*1.05);imageMode(CORNER);}
+
+  // ── text block (Y cursor) ──
+  let colW=isMobile?cw-PAD*2:(cw-PAD*2)*0.54;
+  let cy=isMobile?ch*0.52:76;
+
+  // eyebrow
+  ey('BRAND GUIDELINES — 2026 EDITION',PAD,cy);
+  cy+=fz(FS.S)*1.4+14;
+
+  // CLAIR (scaled to column width)
+  textStyle(BOLD);
+  let sz1=isMobile?min(fitText('FLAME',colW*0.58),62):min(fitText('FLAME',colW*0.92),140);
+  fill(...WHT);textSize(sz1);textAlign(LEFT,TOP);
+  text('CLAIR',PAD,cy);
+
+  // FLAME — same size, starts where CLAIR ends but on new line
+  cy+=sz1*0.9;
+  fill(...RED);text('FLAME',PAD,cy);
+
+  // STUDIO — slightly smaller
+  cy+=sz1*0.9;
+  let sz2=min(fitText('STUDIO',colW*0.76),sz1*0.9);
+  fill(...WHT);textSize(sz2);text('STUDIO',PAD,cy);
+  cy+=sz2*0.9;
+
+  // red rule
+  fill(...RED);noStroke();rect(PAD,cy+8,44,3);
+  cy+=20;
+
+  // tagline
+  drawWrapped(T('tagline'),PAD,cy,colW,true,fz(FS.B),ITALIC,1.35,180);
+  cy+=tH(T('tagline'),colW,fz(FS.B))+12;
+
+  // body
+  drawWrapped(T('heroBody'),PAD,cy,colW,true,fz(FS.B),NORMAL,1.38,130);
+  cy+=tH(T('heroBody'),colW,fz(FS.B))+28;
+
+  // CTA button
+  let ctaHover=mouseX>navW+PAD&&mouseX<navW+PAD+218&&mouseY>cy-scrollY&&mouseY<cy-scrollY+42;
+  fill(ctaHover?color(...RED,26):color(0,0,0,0));stroke(...RED);strokeWeight(2);rect(PAD,cy,218,42,0);
+  noStroke();fill(...WHT);textSize(fz(FS.S));textStyle(BOLD);
+  text(T('explore'),PAD+16,cy+14);
+  regHit('hero_cta',PAD,cy,218,42);
+  cy+=58;
+
+  // bottom category cards (desktop only, if space allows)
+  if(!isMobile&&cy<ch-140){
+    let cardW=(cw-PAD*2-8)/3;
+    let cardY=ch-130;
+    for(let i=0;i<3;i++){
+      let cx=PAD+i*(cardW+4);
+      stroke(...RED,50);strokeWeight(1);noFill();rect(cx,cardY,cardW,86,0);noStroke();
+      fill(...RED);textSize(9);textStyle(BOLD);textAlign(LEFT,TOP);text(T('cat'+i),cx+14,cardY+14);
+      stroke(...RED,25);strokeWeight(1);line(cx+14,cardY+28,cx+cardW-14,cardY+28);noStroke();
+      drawWrapped(T('cat'+i+'d'),cx+14,cardY+36,cardW-24,true,fz(FS.S),NORMAL,1.35,105);
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: MISSION
+// ════════════════════════════════════════════════════════════
+function drawMission(cw,ch,dark){
+  // watermark
+  fill(...BLK,5);textSize(isMobile?140:210);textStyle(BOLD);textAlign(RIGHT,TOP);text('01',cw-PAD*0.2,-18);
+
+  let cy=58;
+  ey(T('eye1'),PAD,cy); cy+=20;
+  cy+=10;
+
+  // big quote
+  let qSz=isMobile?fz([19,27]):fz([22,38]);
+  fill(...BLK);textSize(qSz);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(T('missionQ'),PAD,cy,cw-PAD*2);
+  cy+=tH(T('missionQ'),cw-PAD*2,qSz,1.3)+28;
+
+  hr(cy,cw,dark); cy+=24;
+
+  // M + V columns — clickable subtle boxes
+  let hw=isMobile?cw-PAD*2:(cw-PAD*2-4)/2;
+  let colMY=cy;
+  let mH=tH(T('mText'),hw-28,fz(FS.B))+60;
+  let vH=tH(T('vText'),hw-28,fz(FS.B))+60;
+  let mvH=max(mH,vH);
+
+  // Mission box
+  if(cardFlash['mv_m']>0) cardFlash['mv_m']--;
+  let mFlash=cardFlash['mv_m']>0;
+  fill(mFlash?color(...C_YELLOW):color(0,0,0,18));noStroke();rect(PAD,cy,hw,mvH,4);
+  fill(...RED);noStroke();rect(PAD,cy,3,mvH,2,0,0,2);
+  lbl(T('mLabel'),PAD+14,cy+12,dark);
+  drawWrapped(T('mText'),PAD+14,cy+30,hw-28,false,fz(FS.B),NORMAL,1.45,mFlash?255:215);
+  if(!window._cardRects) window._cardRects={};
+  regHit('mv_m',PAD,cy,hw,mvH);
+
+  if(!isMobile){
+    // Vision box
+    if(cardFlash['mv_v']>0) cardFlash['mv_v']--;
+    let vFlash=cardFlash['mv_v']>0;
+    fill(vFlash?color(...C_YELLOW):color(0,0,0,18));noStroke();rect(PAD+hw+4,cy,hw,mvH,4);
+    fill(...RED);noStroke();rect(PAD+hw+4,cy,3,mvH,2,0,0,2);
+    lbl(T('vLabel'),PAD+hw+18,cy+12,dark);
+    drawWrapped(T('vText'),PAD+hw+18,cy+30,hw-28,false,fz(FS.B),NORMAL,1.45,vFlash?255:215);
+    cy+=mvH+32;
+  } else {
+    cy+=mvH+20;
+    if(cardFlash['mv_v']>0) cardFlash['mv_v']--;
+    let vFlash=cardFlash['mv_v']>0;
+    fill(vFlash?color(...C_YELLOW):color(0,0,0,18));noStroke();rect(PAD,cy,hw,mvH,4);
+    fill(...RED);noStroke();rect(PAD,cy,3,mvH,2,0,0,2);
+    lbl(T('vLabel'),PAD+14,cy+12,dark);
+    drawWrapped(T('vText'),PAD+14,cy+30,hw-28,false,fz(FS.B),NORMAL,1.45,vFlash?255:215);
+    cy+=mvH+28;
+  }
+
+  hr(cy,cw,dark); cy+=18;
+  fill(...BLK,9);noStroke();rect(PAD,cy,cw-PAD*2,106,0);
+  drawWrapped(T('mantra'),PAD+22,cy+28,cw-PAD*2-44,false,fz([10,13]),BOLD,1.35,190);
+  drawWrapped(T('mantraQ'),PAD+22,cy+70,cw-PAD*2-44,false,fz(FS.B),ITALIC,1.35,90);
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: PERSONALITY
+// ════════════════════════════════════════════════════════════
+function drawPersonality(cw,ch,dark){
+
+  let cy=58;
+  ey(T('eye2'),PAD,cy); cy+=20;
+  cy+=10;
+
+  // big title — auto-fit to column width
+  let colW=isMobile?cw-PAD*2:(cw-PAD*2)*0.54;
+  let lines=T('pTitle').split('\n');
+  let titleSz=min(fitText(lines[0],colW*0.92,150),150);
+  lines.forEach((line,i)=>{
+    fill(i%2===0?color(...BLK):color(...RED));
+    textSize(titleSz);textStyle(BOLD);textAlign(LEFT,TOP);
+    text(line,PAD,cy);
+    cy+=titleSz*0.88;
+  });
+  cy+=20;
+
+  hr(cy,cw,dark); cy+=24;
+
+  // trait cards — use real measured heights
+  let tr=T('traits');
+  let cols=isMobile?1:2, tw=(cw-PAD*2-4)/cols;
+  let bodySz=fz(FS.B);
+  let cardH=max(178, max(...tr.map(t=>tH(t.d,tw-32,bodySz,1.45)))+92);
+
+  tr.forEach((t,i)=>{
+    let col=i%cols, row=floor(i/cols);
+    let cx=PAD+col*(tw+4), cardY=cy+row*(cardH+6);
+    let fkey='trait_'+i;
+    if(cardFlash[fkey]>0) cardFlash[fkey]--;
+    let isFlash=cardFlash[fkey]>0;
+    let bgCol=isFlash?C_YELLOW:C_SUBTLE;
+    card(cx,cardY,tw,cardH,bgCol);
+    fill(...(isFlash?BLK:RED));noStroke();rect(cx,cardY,tw,4);
+    fill(...BLK);textSize(fz([15,20]));textStyle(BOLD);textAlign(LEFT,TOP);
+    text(t.n,cx+16,cardY+18);
+    drawWrapped(t.d,cx+16,cardY+18+fz([15,20])*1.4+6,tw-32,false,bodySz,NORMAL,1.45,isFlash?255:210);
+    regHit(fkey,cx,cardY,tw,cardH);
+  });
+  cy+=ceil(tr.length/cols)*(cardH+6)+16;
+
+  // pills
+  hr(cy,cw,dark); cy+=16;
+  let px=PAD;
+  T('pills').forEach(p=>{
+    textSize(fz(FS.S));textStyle(BOLD);
+    let pw=textWidth(p)+18;
+    if(px+pw>cw-PAD){px=PAD;cy+=26;}
+    noFill();stroke(...BLK,50);strokeWeight(1);rect(px,cy,pw,20,10);
+    noStroke();fill(...BLK,175);text(p,px+9,cy+6);
+    px+=pw+6;
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: VALUES
+// ════════════════════════════════════════════════════════════
+function drawValues(cw,ch,dark){
+  fill(...BLK,4);textSize(isMobile?130:190);textStyle(BOLD);textAlign(RIGHT,TOP);text('03',cw-PAD*0.2,-18);
+
+  let cy=58;
+  ey(T('eye3'),PAD,cy); cy+=20; cy+=10;
+
+  let titleSz=min(fitText(T('s3'),(cw-PAD*2)*0.65),96);
+  fill(...BLK);textSize(titleSz);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(T('s3').toUpperCase(),PAD,cy);
+  cy+=titleSz*0.92+22;
+
+  let vals=T('vals');
+  let cols=isMobile?2:3, vw=(cw-PAD*2-(cols-1)*3)/cols;
+  let valSz=fz(FS.B);
+  let cardH=max(172, max(...vals.map(v=>tH(v.d,vw-30,valSz,1.45)))+86);
+
+  vals.forEach((v,i)=>{
+    let col=i%cols, row=floor(i/cols);
+    let vx=PAD+col*(vw+3), vy=cy+row*(cardH+3);
+    let vkey='val_'+i;
+    if(cardFlash[vkey]>0) cardFlash[vkey]--;
+    let isFlash=cardFlash[vkey]>0;
+    card(vx,vy,vw,cardH,isFlash?C_YELLOW:C_SUBTLE);
+    fill(...BLK,5);textSize(72);textStyle(BOLD);textAlign(RIGHT,TOP);text('0'+(i+1),vx+vw-6,vy-15);
+    fill(...(isFlash?BLK:RED));textSize(fz([16,21]));textStyle(BOLD);textAlign(LEFT,TOP);text(v.n,vx+14,vy+14);
+    drawWrapped(v.d,vx+14,vy+14+fz([16,21])*1.35+6,vw-30,false,valSz,NORMAL,1.45,isFlash?255:210);
+    regHit(vkey,vx,vy,vw,cardH);
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: LOGO
+// ════════════════════════════════════════════════════════════
+function drawLogo(cw,ch,dark){
+  stroke(...RED,5);strokeWeight(0.5);
+  for(let x=0;x<cw;x+=40)line(x,0,x,ch);
+  for(let y=0;y<ch;y+=40)line(0,y,cw,y);
+  noStroke();
+
+  let cy=58;
+  ey(T('eye4'),PAD,cy); cy+=20; cy+=8;
+
+  let titleSz=min(fz(FS.D),isMobile?48:70);
+  fill(...WHT);textSize(titleSz);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(T('l4title').toUpperCase(),PAD,cy);
+  cy+=titleSz*1.1+8;
+  let introW=(cw-PAD*2)*(isMobile?1:0.68);
+  cy=drawWrapped(T('l4body'),PAD,cy,introW,true,fz(FS.B),NORMAL,1.45,155)+28;
+
+  let lks=T('lLockups');
+  let cols=isMobile?1:3, gap=8, lw=(cw-PAD*2-(cols-1)*gap)/cols, lh=isMobile?190:230;
+  let bgs=[[26,52,16],[238,238,238],[14,14,14]];
+  let wordCols=[WHT,BLK,WHT];
+  lks.forEach((lk,i)=>{
+    let col=i%cols, row=floor(i/cols);
+    let lx=PAD+col*(lw+gap), ly=cy+row*(lh+78);
+    fill(...bgs[i]);noStroke();rect(lx,ly,lw,lh,3);
+    stroke(...RED,55);strokeWeight(1);noFill();rect(lx+10,ly+10,lw-20,lh-20,0);noStroke();
+    fill(...wordCols[i]);textSize(min(lw*0.14,34));textStyle(BOLD);textAlign(CENTER,CENTER);
+    text('CLAIR',lx+lw/2,ly+lh*0.42);
+    fill(...(i===1?RED:RED));text('FLAME',lx+lw/2,ly+lh*0.56);
+    fill(...wordCols[i]);textSize(min(lw*0.09,22));text('STUDIO',lx+lw/2,ly+lh*0.68);
+    fill(...WHT,215);textSize(fz([11,13]));textStyle(BOLD);textAlign(LEFT,TOP);
+    text(lk.t,lx,ly+lh+14);
+    drawWrapped(lk.d,lx,ly+lh+34,lw,true,fz(FS.S),NORMAL,1.35,120);
+  });
+  cy+=ceil(lks.length/cols)*(lh+78)+14;
+
+  hr(cy,cw,dark); cy+=18;
+
+  lbl(T('clearLbl'),PAD,cy,dark); cy+=18;
+  cy=drawWrapped(T('clearTxt'),PAD,cy,cw-PAD*2,true,fz(FS.B),NORMAL,1.45,165)+22;
+
+  hr(cy,cw,dark); cy+=18;
+
+  let ddCols=isMobile?1:2, hw=(cw-PAD*2-(ddCols-1)*8)/ddCols;
+  let ddH=max(210,max(T('dos').length,T('donts').length)*34+54);
+  fill(18,52,12);noStroke();rect(PAD,cy,hw,ddH,0);
+  let dontX=isMobile?PAD:PAD+hw+8, dontY=isMobile?cy+ddH+8:cy;
+  fill(50,10,10);noStroke();rect(dontX,dontY,hw,ddH,0);
+  fill(...WHT,205);textSize(fz([10,12]));textStyle(BOLD);textAlign(LEFT,TOP);
+  text(T('doLbl'),PAD+14,cy+16);
+  fill(...WHT,155);textSize(fz(FS.B));textStyle(NORMAL);
+  T('dos').forEach((d,i)=>drawWrapped('✓  '+d,PAD+14,cy+40+i*34,hw-28,true,fz(FS.B),NORMAL,1.25,155));
+  fill(...RED);textSize(fz([10,12]));textStyle(BOLD);text(T('dontLbl'),dontX+14,dontY+16);
+  T('donts').forEach((d,i)=>drawWrapped('×  '+d,dontX+14,dontY+40+i*34,hw-28,true,fz(FS.B),NORMAL,1.25,155));
+  cy+=(isMobile?ddH*2+8:ddH)+28;
+
+  hr(cy,cw,dark); cy+=18;
+
+  lbl(T('inContextLbl'),PAD,cy,dark); cy+=18;
+  let mkImgs=[imgMk1,imgMk2,imgMk4];
+  let mkCols=isMobile?1:3, mkGap=8, mkW=(cw-PAD*2-(mkCols-1)*mkGap)/mkCols;
+  let mkH=min(mkW*0.62,isMobile?180:170);
+  mkImgs.forEach((img,i)=>{
+    if(!img) return;
+    let mx2=PAD+i%mkCols*(mkW+mkGap), my2=cy+floor(i/mkCols)*(mkH+mkGap);
+    fill(255,255,255,8);noStroke();rect(mx2,my2,mkW,mkH,2);
+    containImage(img,mx2+8,my2+8,mkW-16,mkH-16);
+    stroke(...RED,80);strokeWeight(1);noFill();rect(mx2,my2,mkW,mkH,2);
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: TYPOGRAPHY
+// ════════════════════════════════════════════════════════════
+function drawTypo(cw,ch,dark){
+  let cy=58;
+  ey(T('eye5'),PAD,cy); cy+=20; cy+=8;
+
+  // full-width ghost specimen
+  let ghostSz=min(fitText('CLAIRFLAME',cw-PAD*2),140);
+  fill(...BLK,12);textSize(ghostSz);textStyle(BOLD);textAlign(LEFT,TOP);text('CLAIRFLAME',PAD,cy);
+  cy+=ghostSz*0.88+4;
+
+  // real specimen
+  let dfs=fz(FS.D);
+  fill(...BLK);textSize(dfs);textStyle(BOLD);textAlign(LEFT,TOP);
+  text('CLAIR',PAD,cy);
+  fill(...RED);text('FLAME',PAD+textWidth('CLAIR'),cy);
+  cy+=dfs*1.1+4;
+  lbl(T('typoCaption'),PAD,cy,dark); cy+=fz(FS.S)*1.6+16;
+
+  hr(cy,cw,dark); cy+=16;
+
+  // body specimen
+  fill(...BLK,170);textSize(fz(FS.B));textStyle(ITALIC);textAlign(LEFT,TOP);
+  text(T('tagline'),PAD,cy,(cw-PAD*2)*(isMobile?1:0.65));
+  cy+=tH(T('tagline'),(cw-PAD*2)*(isMobile?1:0.65),fz(FS.B))+6;
+  lbl(T('typoBodyCaption'),PAD,cy,dark); cy+=fz(FS.S)*1.6+20;
+
+  hr(cy,cw,dark); cy+=16;
+
+  // hierarchy table
+  lbl(T('hierLbl'),PAD,cy,dark); cy+=fz(FS.S)*1.4+8;
+  stroke(...BLK,22);strokeWeight(1);line(PAD,cy,cw-PAD,cy);noStroke(); cy+=4;
+
+  let rows=T('hierRows');
+  let rowH=46; // fixed row height for even spacing
+  rows.forEach((r,i)=>{
+    let ry=cy+i*rowH;
+    // background alternating subtle tint
+    if(i%2===0){fill(...BLK,5);noStroke();rect(PAD,ry-2,cw-PAD*2,rowH,0);}
+    fill(...BLK,90);textSize(fz(FS.S));textStyle(NORMAL);textAlign(LEFT,CENTER);
+    text(r[0].toUpperCase(),PAD,ry+rowH/2-3);
+    fill(...BLK);textSize(fz(FS.B));textAlign(LEFT,CENTER);
+    text(r[1],PAD+78,ry+rowH/2-3);
+    fill(...BLK,130);textAlign(LEFT,CENTER);
+    text(r[2],PAD+256,ry+rowH/2-3);
+    text(r[3],PAD+326,ry+rowH/2-3);
+    if(!isMobile){fill(...BLK,100);textSize(fz([10,12]));text(r[4],PAD+404,ry+rowH/2-3,cw-PAD-424);}
+    stroke(...BLK,14);strokeWeight(1);line(PAD,ry+rowH-1,cw-PAD,ry+rowH-1);noStroke();
+  });
+  cy+=rows.length*rowH+18;
+
+  // fallback box
+  card(PAD,cy,cw-PAD*2,max(80,tH(T('fallbackTxt'),cw-PAD*2-28,fz(FS.B))+36));
+  lbl(T('fallbackLbl'),PAD+14,cy+10,dark);
+  fill(...BLK);textSize(fz(FS.B));textStyle(NORMAL);textAlign(LEFT,TOP);
+  text(T('fallbackTxt'),PAD+14,cy+28,cw-PAD*2-24);
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: IMAGERY
+// ════════════════════════════════════════════════════════════
+function drawImagery(cw,ch,dark){
+  let cy=58;
+  ey(T('eye6'),PAD,cy); cy+=20; cy+=8;
+
+  let titSz=min(fitText(T('i6title').split('\n')[0],(cw-PAD*2)*(isMobile?0.9:0.52),105),isMobile?58:92);
+  T('i6title').split('\n').forEach((line,i)=>{
+    fill(...WHT);textSize(titSz);textStyle(BOLD);textAlign(LEFT,TOP);text(line.toUpperCase(),PAD,cy);
+    cy+=titSz*0.88;
+  });
+  cy+=10;
+  let introW=(cw-PAD*2)*(isMobile?1:0.62);
+  cy=drawWrapped(T('i6body'),PAD,cy,introW,true,fz(FS.B),NORMAL,1.45,160)+26;
+
+  let gap=28;
+  let pw=isMobile?cw-PAD*2:min((cw-PAD*2)*0.38,390), ph=isMobile?min(pw*1.28,500):min(pw*1.36,530);
+  if(imgPoster){
+    fill(255,255,255,7);noStroke();rect(PAD-8,cy-8,pw+16,ph+16,2);
+    containImage(imgPoster,PAD,cy,pw,ph);
+  }
+
+  let rx=isMobile?PAD:PAD+pw+gap, rw=isMobile?cw-PAD*2:cw-PAD-rx;
+  let descY=isMobile?cy+ph+24:cy+4;
+  let dcy=descY;
+
+  lbl(T('artLbl'),rx,dcy,dark); dcy+=fz(FS.S)*1.4+4;
+  dcy=drawWrapped(T('artTxt'),rx,dcy,rw,true,fz(FS.B),BOLD,1.45,165)+24;
+
+  lbl(T('mascotLbl'),rx,dcy,dark); dcy+=fz(FS.S)*1.4+4;
+  dcy=drawWrapped(T('mascotTxt'),rx,dcy,rw,true,fz(FS.B),BOLD,1.45,165)+24;
+
+  lbl(T('photoLbl'),rx,dcy,dark); dcy+=fz(FS.S)*1.4+4;
+  dcy=drawWrapped(T('photoTxt'),rx,dcy,rw,true,fz(FS.B),BOLD,1.45,165);
+
+  cy=max(cy+ph,dcy)+34;
+
+  lbl(T('bannerLbl'),PAD,cy-14,dark);
+  if(imgBanner){
+    let bh=isMobile?130:min((cw-PAD*2)*0.22,180);
+    containImage(imgBanner,PAD,cy,cw-PAD*2,bh);
+    cy+=bh+28;
+  }
+
+  if(imgMk5){
+    let mw=isMobile?cw-PAD*2:min((cw-PAD*2)*0.62,620);
+    let mh=min(mw*0.72,isMobile?250:430);
+    containImage(imgMk5,PAD,cy,mw,mh);
+    if(!isMobile&&imgMk4){
+      let sx=PAD+mw+gap, sw=cw-PAD-sx, sh=mh;
+      containImage(imgMk4,sx,cy,sw,sh);
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: VOICE
+// ════════════════════════════════════════════════════════════
+function drawVoice(cw,ch,dark){
+  fill(...BLK,3);textSize(isMobile?100:140);textStyle(BOLD);textAlign(RIGHT,TOP);text('05',cw-PAD*0.2,-12);
+
+  let cy=58;
+  ey(T('eye7'),PAD,cy); cy+=20; cy+=8;
+
+  // big quote
+  let qSz=fz([18,30]);
+  fill(...BLK);textSize(qSz);textStyle(BOLD);textAlign(LEFT,TOP);
+  text(T('voiceQ'),PAD,cy,cw*(isMobile?0.9:0.72));
+  cy+=tH(T('voiceQ'),cw*(isMobile?0.9:0.72),qSz,1.25)+24;
+
+  hr(cy,cw,dark); cy+=22;
+
+  // tone cards
+  let tones=T('tones');
+  let cols=isMobile?2:4, tw=(cw-PAD*2-(cols-1)*4)/cols;
+  let toneSz=fz(FS.B);
+  let cardH=max(170,max(...tones.map(t=>tH(t.d,tw-30,toneSz,1.42)))+82);
+  tones.forEach((t,i)=>{
+    let col=i%cols, row=floor(i/cols);
+    let tx2=PAD+col*(tw+4), ty2=cy+row*(cardH+4);
+    card(tx2,ty2,tw,cardH);
+    fill(...RED);noStroke();rect(tx2,ty2,tw,4);
+    fill(...BLK);textSize(fz([14,19]));textStyle(BOLD);textAlign(LEFT,TOP);text(t.n,tx2+14,ty2+18);
+    drawWrapped(t.d,tx2+14,ty2+18+fz([14,19])*1.4+4,tw-30,false,toneSz,NORMAL,1.42,210);
+  });
+  cy+=ceil(tones.length/cols)*(cardH+4)+18;
+
+  hr(cy,cw,dark); cy+=16;
+
+  // dos/donts voice examples
+  lbl(T('soundLbl'),PAD,cy,dark);
+  if(!isMobile) lbl(T('notLbl'),cw/2+10,cy,dark);
+  cy+=fz(FS.S)*1.4+10;
+
+  T('dos2').forEach((ex,i)=>{
+    fill(...RED,145);noStroke();triangle(PAD,cy+i*30+7,PAD+7,cy+i*30+3,PAD+7,cy+i*30+11);
+    drawWrapped(ex,PAD+14,cy+i*36,cw/2-PAD-30,false,fz(FS.B),ITALIC,1.25,210);
+  });
+  if(!isMobile){
+    T('donts2').forEach((ex,i)=>{
+      fill(...BLK,45);noStroke();triangle(cw/2+10,cy+i*36+7,cw/2+17,cy+i*36+3,cw/2+17,cy+i*36+11);
+      drawWrapped(ex,cw/2+22,cy+i*36,cw/2-PAD-28,false,fz(FS.B),ITALIC,1.25,110);
+    });
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECTION: CONTACT
+// ════════════════════════════════════════════════════════════
+function drawContact(cw,ch,dark){
+  let cy=48;
+  ey(T('eye8'),PAD,cy); cy+=20; cy+=10;
+
+  let nameSz=fz([22,36]);
+  fill(...WHT);textSize(nameSz);textStyle(BOLD);textAlign(LEFT,TOP);text('CLAIRFLAME STUDIO',PAD,cy);
+  cy+=nameSz*1.1+6;
+  fill(...RED);noStroke();rect(PAD,cy,44,3); cy+=14;
+  let subW=(cw-PAD*2)*(isMobile?1:0.6);
+  cy=drawWrapped(T('contactSub'),PAD,cy,subW,true,fz(FS.B),ITALIC,1.38,155)+28;
+
+  let cols=isMobile?1:4, gap=14, iw=(cw-PAD*2-(cols-1)*gap)/cols;
+  let itemH=isMobile?58:82;
+  [[T('addr'),'ADDR'],[T('email'),'EMAIL'],[T('phone'),'PHONE'],[T('social'),'SOCIAL']].forEach(([val,lb],i)=>{
+    let col=i%cols, row=floor(i/cols);
+    let ix=PAD+col*(iw+gap), iy=cy+row*itemH;
+    fill(...WHT,62);textSize(fz(FS.S));textStyle(NORMAL);textAlign(LEFT,TOP);text(lb,ix,iy);
+    drawWrapped(val,ix,iy+16,iw,true,fz(FS.B),BOLD,1.25,230);
+  });
+
+  fill(...WHT,42);textSize(fz(FS.S));textStyle(NORMAL);textAlign(CENTER,BOTTOM);
+  text(T('copyright'),cw/2,ch-20);
+}
+
+// ════════════════════════════════════════════════════════════
+//  NAV SIDEBAR
+// ════════════════════════════════════════════════════════════
+function navLinkY(i){return NAV_LS+i*NAV_LH;}
+
+function updateNavHover(){
+  hoveredNav=-1;lhEN=false;lhCN=false;
+  if(mouseX<0||mouseX>navW)return;
+  sections.forEach((_,i)=>{
+    let ly=navLinkY(i);
+    if(mouseY>=ly-4&&mouseY<=ly+NAV_LH-5)hoveredNav=i;
+  });
+  if(mouseY>=138&&mouseY<=160&&mouseX>=16&&mouseX<=58)lhEN=true;
+  if(mouseY>=138&&mouseY<=160&&mouseX>=64&&mouseX<=110)lhCN=true;
+}
+
+function drawNav(){
+  fill(...NAV_BG);noStroke();rect(0,0,navW,height);
+  stroke(RULE_D[0],RULE_D[1],RULE_D[2],RULE_D[3]);strokeWeight(1);line(navW,0,navW,height);noStroke();
+
+  if(imgLogo2){tint(255);image(imgLogo2,14,14,62,62);}
+  fill(...WHT);textSize(14);textStyle(BOLD);textAlign(LEFT,TOP);
+  text('CLAIRFLAME',84,18);text('STUDIO',84,36);
+  fill(...RED);textSize(9);textStyle(NORMAL);text(T('guideline'),84,55);
+
+  stroke(RULE_D[0],RULE_D[1],RULE_D[2],RULE_D[3]);strokeWeight(1);line(14,80,navW-14,80);noStroke();
+
+  // language toggle
+  let ea=lang==='en',ca=lang==='cn';
+  if(ea||lhEN){stroke(...RED,ea?255:65);strokeWeight(1);noFill();rect(14,134,42,22,2);noStroke();}
+  fill(ea||lhEN?color(...WHT):color(255,255,255,100));
+  textSize(10);textStyle(BOLD);textAlign(CENTER,CENTER);text('EN',35,146);
+  if(ca||lhCN){stroke(...RED,ca?255:65);strokeWeight(1);noFill();rect(62,134,44,22,2);noStroke();}
+  fill(ca||lhCN?color(...WHT):color(255,255,255,100));
+  text('中文',84,146);
+
+  stroke(RULE_D[0],RULE_D[1],RULE_D[2],RULE_D[3]);strokeWeight(1);line(14,164,navW-14,164);noStroke();
+
+  let prog=constrain(targetScroll/max(1,totalH-height),0,1);
+  fill(255,255,255,35);rect(14,176,navW-28,2,1);
+  fill(...RED);rect(14,176,(navW-28)*prog,2,1);
+  fill(255,255,255,82);textSize(8);textStyle(NORMAL);textAlign(LEFT,TOP);
+  text(nf(prog*100,2,0)+'%',14,184);
+  fill(...RED,120);textAlign(RIGHT,TOP);text(T('s'+activeSec).toUpperCase(),navW-14,184);
+
+  sections.forEach((_,i)=>{
+    let lbl2=T('s'+i),ly=navLinkY(i),act=i===activeSec,hov=i===hoveredNav;
+    if(act){fill(...RED,20);noStroke();rect(0,ly-4,navW,NAV_LH);fill(...RED);rect(0,ly-4,3,NAV_LH);}
+    else if(hov){fill(255,255,255,8);noStroke();rect(0,ly-4,navW,NAV_LH);}
+    if(hov){stroke(...RED,70);strokeWeight(1);line(navW-2,ly-4,navW-2,ly+NAV_LH-5);noStroke();}
+    fill(act?color(...RED):hov?color(255,255,255,235):color(255,255,255,130));
+    textSize(act||hov?15:14);textStyle(BOLD);textAlign(LEFT,CENTER);
+    text(lbl2,22,ly+NAV_LH/2-4);
+  });
+}
+
+function drawMobileHeader(){
+  fill(...NAV_BG);noStroke();rect(0,0,width,54);
+  stroke(RULE_D[0],RULE_D[1],RULE_D[2],RULE_D[3]);strokeWeight(1);line(0,54,width,54);noStroke();
+  if(imgLogo2){tint(255);image(imgLogo2,10,7,40,40);}
+  fill(...WHT);textSize(13);textStyle(BOLD);textAlign(LEFT,CENTER);text('CLAIRFLAME',58,22);
+  fill(...RED);textSize(8);textStyle(NORMAL);text(T('s'+activeSec),58,40);
+}
+
+// ════════════════════════════════════════════════════════════
+//  CONFETTI
+// ════════════════════════════════════════════════════════════
+function makeAmb(scatter){
+  let col=CONF_COLS[floor(random(CONF_COLS.length))];
+  let tp=random(), kind=tp<0.18?'dot':tp<0.42?'strip':'ribbon';
+  let c={kind,x:random(width),y:scatter?random(-200,height+200):random(-200,-10),
+         vx:random(-0.4,0.4),vy:random(0.6,1.8),rot:random(TWO_PI),rotV:random(-0.04,0.04),
+         col,a:random(100,160)};
+  if(kind==='dot')        c.r=random(2,5);
+  else if(kind==='strip'){c.w=random(3,9);c.h=random(1.5,4);}
+  else                   {c.segs=9;c.segLen=random(7,13);c.waveAmp=random(4,10);c.waveSpd=random(0.035,0.075);c.waveOff=random(TWO_PI);c.lw=random(2.8,5.2);}
+  return c;
+}
+
+function spawnBurst(bx,by){
+  for(let i=0;i<24;i++){
+    let angle=random(TWO_PI),speed=random(3,14);
+    let col=CONF_COLS[floor(random(CONF_COLS.length))];
+    let kind=random()<0.4?'dot':'strip';
+    let c={kind,x:bx,y:by,vx:cos(angle)*speed,vy:sin(angle)*speed-random(2,6),
+           rot:random(TWO_PI),rotV:random(-0.18,0.18),col,a:255,burst:true,life:1.0,grav:0.35};
+    if(kind==='dot')c.r=random(3,7);else{c.w=random(4,10);c.h=random(2,5);}
+    burstConf.push(c);
+  }
+}
+
+function drawParticle(c){
+  if(c.kind==='dot'){fill(c.col[0],c.col[1],c.col[2],c.a);noStroke();circle(c.x,c.y,(c.r||3)*2);}
+  else if(c.kind==='strip'){push();translate(c.x,c.y);rotate(c.rot);fill(c.col[0],c.col[1],c.col[2],c.a);noStroke();rectMode(CENTER);rect(0,0,c.w||6,c.h||3,2);pop();}
+  else{
+    let t=frameCount*c.waveSpd+c.waveOff;
+    stroke(c.col[0],c.col[1],c.col[2],c.a);strokeWeight(c.lw||2);strokeCap(ROUND);noFill();
+    beginShape();for(let j=0;j<=c.segs;j++)curveVertex(c.x+sin(t+j*0.6)*c.waveAmp,c.y-j*c.segLen);
+    endShape();noStroke();
+  }
+}
+
+function drawAmbConfetti(){
+  ambConf.forEach((c,i)=>{
+    c.x+=c.vx;c.y+=c.vy;c.rot+=c.rotV;
+    if(c.y>height+100)ambConf[i]=makeAmb(false);
+    drawParticle(c);
+  });
+}
+
+function drawBurstConfetti(){
+  for(let i=burstConf.length-1;i>=0;i--){
+    let c=burstConf[i];
+    c.x+=c.vx;c.y+=c.vy;c.vx*=0.93;c.vy+=c.grav;
+    c.rot+=c.rotV;c.life-=0.022;c.a=c.life*255;
+    if(c.life<=0){burstConf.splice(i,1);continue;}
+    drawParticle(c);
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  CHAT WIDGET — soft rounded design with proper exit
+// ════════════════════════════════════════════════════════════
+function drawChat(){
+  let bx=width-58,by=height-58;
+  // update hover states (computed here, not in mouseClicked)
+  chatHoverBtn=dist(mouseX,mouseY,bx,by)<25;
+
+  // floating button
+  let btnCol=chatOpen?color(...RED):chatHoverBtn?color(40,40,40):color(24,24,24);
+  // subtle shadow
+  fill(0,0,0,30);noStroke();ellipse(bx+2,by+3,50,50);
+  fill(btnCol);stroke(chatOpen?color(...RED,200):color(255,255,255,40));strokeWeight(1.5);
+  circle(bx,by,50);noStroke();
+  fill(...WHT);textSize(chatOpen?18:20);textAlign(CENTER,CENTER);
+  text(chatOpen?'×':'💬',bx,by+(chatOpen?1:2));
+
+  if(!chatOpen) return;
+
+  // panel dimensions
+  let pw=isMobile?min(width-28,360):360, ph=min(height-110,460);
+  let px=width-pw-10, py=height-ph-76;
+
+  // panel shadow
+  fill(0,0,0,35);noStroke();rect(px+3,py+3,pw,ph,14);
+  // panel body
+  fill(22,22,22);noStroke();rect(px,py,pw,ph,14);
+  // panel border
+  stroke(255,255,255,15);strokeWeight(1);rect(px,py,pw,ph,14);noStroke();
+
+  // header bar
+  fill(30,30,30);noStroke();rect(px,py,pw,50,14,14,0,0);
+  stroke(255,255,255,10);strokeWeight(1);line(px,py+50,px+pw,py+50);noStroke();
+
+  // logo in header
+  if(imgLogo2){tint(255);imageMode(CENTER);image(imgLogo2,px+26,py+25,30,30);imageMode(CORNER);noTint();}
+  fill(...WHT);textSize(12);textStyle(BOLD);textAlign(LEFT,CENTER);text('CLAIRFLAME',px+46,py+20);
+  fill(...WHT,140);textSize(9);textStyle(NORMAL);text(lang==='cn'?'在线咨询':'Ask us anything',px+46,py+34);
+
+  // close button — top right corner of header
+  chatHoverClose=mouseX>px+pw-38&&mouseX<px+pw-8&&mouseY>py+8&&mouseY<py+42;
+  fill(chatHoverClose?color(255,80,80):color(255,255,255,120));
+  textSize(16);textStyle(BOLD);textAlign(CENTER,CENTER);text('×',px+pw-22,py+25);
+
+  // answer area
+  let qa=CHAT_QA[lang]||CHAT_QA.en;
+  if(chatActiveQ>=0&&chatActiveQ<qa.length){
+    let ans=qa[chatActiveQ];
+    let qH=max(36,tH(ans.q,pw-40,13,1.25)+16);
+    // question bubble
+    fill(...RED,170);noStroke();rect(px+10,py+58,pw-20,qH,14);
+    drawWrapped(ans.q,px+18,py+66,pw-40,true,13,BOLD,1.25,255);
+    // answer bubble — dynamic height to fit text
+    let ay=py+58+qH+8;
+    let ansH=max(94, tH(ans.a, pw-40, 13, 1.38)+28);
+    fill(38,38,38);noStroke();rect(px+10,ay,pw-20,ansH,8);
+    drawWrapped(ans.a,px+18,ay+13,pw-40,true,13,NORMAL,1.38,205);
+  } else {
+    // idle state
+    fill(...WHT,70);textSize(13);textStyle(ITALIC);textAlign(LEFT,TOP);
+    text(lang==='cn'?'选择一个问题开始':'Select a question to start',px+18,py+68);
+    if(imgLogo3){tint(255,80);imageMode(CENTER);image(imgLogo3,px+pw-42,py+84,42,42);imageMode(CORNER);noTint();}
+  }
+
+  // questions list
+  let qStart=chatActiveQ>=0?py+ph-qa.length*40-16:py+112;
+  stroke(255,255,255,15);strokeWeight(1);line(px+10,qStart-8,px+pw-10,qStart-8);noStroke();
+  fill(...WHT,65);textSize(10);textStyle(NORMAL);textAlign(LEFT,TOP);
+  text(lang==='cn'?'常见问题':'QUICK QUESTIONS',px+14,qStart-20);
+
+  qa.forEach((item,i)=>{
+    let qy=qStart+i*44;
+    let isHov=mouseX>px+8&&mouseX<px+pw-8&&mouseY>qy&&mouseY<qy+38;
+    chatHoverQ=isHov?i:chatHoverQ;
+    if(i===chatActiveQ){fill(...RED,120);noStroke();rect(px+8,qy,pw-16,36,6);}
+    else if(isHov){fill(255,255,255,10);noStroke();rect(px+8,qy,pw-16,36,6);}
+    fill(i===chatActiveQ?color(...WHT):color(255,255,255,170));
+    textSize(13);textStyle(i===chatActiveQ?BOLD:NORMAL);textAlign(LEFT,CENTER);
+    drawWrapped(item.q,px+14,qy+10,pw-44,true,13,i===chatActiveQ?BOLD:NORMAL,1.1,i===chatActiveQ?255:180);
+    fill(i===chatActiveQ?color(...WHT):color(...RED,140));
+    textSize(12);textAlign(RIGHT,CENTER);text('→',px+pw-12,qy+18);
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+//  CURSOR
+// ════════════════════════════════════════════════════════════
+function drawCursor(){
+  for(let i=trail.length-1;i>=0;i--){
+    let d=trail[i];
+    d.x+=d.vx;d.y+=d.vy;d.vy+=0.07;d.life-=0.045;
+    if(d.life<=0){trail.splice(i,1);continue;}
+    fill(...RED,d.life*175);noStroke();circle(d.x,d.y,max(0,d.r*d.life)*2);
+  }
+  fill(...RED);noStroke();circle(mouseX,mouseY,10);
+}
+
+// ════════════════════════════════════════════════════════════
+//  INPUT
+// ════════════════════════════════════════════════════════════
+function mouseMoved(){
+  if(random()<0.25)trail.push({x:mouseX,y:mouseY,vx:random(-1.4,1.4),vy:random(-1.6,0.4),r:random(2,4),life:1.0});
+}
+
+function mouseClicked(){
+  // language toggle should remain available even while chat is open
+  if(!isMobile){
+    if(mouseX>=16&&mouseX<=58&&mouseY>=138&&mouseY<=160){lang='en';chatActiveQ=-1;spawnBurst(mouseX,mouseY);return false;}
+    if(mouseX>=64&&mouseX<=108&&mouseY>=138&&mouseY<=160){lang='cn';chatActiveQ=-1;spawnBurst(mouseX,mouseY);return false;}
+  }
+
+  // card hit detection using hitZones populated each frame
+  if(!chatOpen && window._hitZones){
+    for(let z of window._hitZones){
+      if(mouseX>=z.x&&mouseX<=z.x+z.w&&mouseY>=z.y&&mouseY<=z.y+z.h){
+        if(z.key==='hero_cta') targetScroll=sections[1].y;
+        cardFlash[z.key]=55; spawnBurst(mouseX,mouseY); return false;
+      }
+    }
+  }
+
+  // chat button toggle
+  if(dist(mouseX,mouseY,width-58,height-58)<25){
+    chatOpen=!chatOpen; chatActiveQ=-1; spawnBurst(mouseX,mouseY); return false;
+  }
+
+  // chat panel interactions (only when open)
+  if(chatOpen){
+    let pw=isMobile?min(width-28,360):360, ph=min(height-110,460);
+    let px=width-pw-10, py=height-ph-76;
+
+    // close button
+    if(mouseX>px+pw-38&&mouseX<px+pw-8&&mouseY>py+8&&mouseY<py+42){
+      chatOpen=false; chatActiveQ=-1; spawnBurst(mouseX,mouseY); return false;
+    }
+
+    // question selection
+    let qa=CHAT_QA[lang]||CHAT_QA.en;
+    let qStart=chatActiveQ>=0?py+ph-qa.length*40-16:py+112;
+    for(let i=0;i<qa.length;i++){
+      let qy=qStart+i*44;
+      if(mouseX>px+8&&mouseX<px+pw-8&&mouseY>qy&&mouseY<qy+38){
+        chatActiveQ=(chatActiveQ===i)?-1:i;
+        spawnBurst(mouseX,mouseY);
+        return false;
+      }
+    }
+    return false; // don't trigger burst when clicking inside panel
+  }
+
+  // language toggle
+  if(!isMobile){
+    // nav links
+    if(mouseX<navW){
+      sections.forEach((s,i)=>{
+        let ly=navLinkY(i);
+        if(mouseY>=ly-4&&mouseY<=ly+NAV_LH){targetScroll=constrain(s.y,0,totalH);spawnBurst(mouseX,mouseY);}
+      });
+      return false;
+    }
+  }
+
+  spawnBurst(mouseX,mouseY);
+  return false;
+}
+
+function mouseWheel(event){
+  targetScroll=constrain(targetScroll+event.delta*1.05,0,totalH-height+300);
+  return false;
+}
+
+function keyPressed(){
+  if(keyCode===DOWN_ARROW)targetScroll=constrain(targetScroll+540,0,totalH);
+  if(keyCode===UP_ARROW)  targetScroll=constrain(targetScroll-540,0,totalH);
+  let n=int(key)-1;
+  if(n>=0&&n<sections.length)targetScroll=sections[n].y;
+}
+
+let tY2=0;
+function touchStarted(){tY2=touches[0]?touches[0].y:mouseY;return false;}
+function touchMoved(){
+  if(touches[0]){let dy=tY2-touches[0].y;targetScroll=constrain(targetScroll+dy*1.4,0,totalH-height+300);tY2=touches[0].y;}
+  return false;
+}
+
+function windowResized(){
+  resizeCanvas(windowWidth,windowHeight);
+  computeLayout();buildSections();
+  scrollY=constrain(scrollY,0,totalH);
+  targetScroll=constrain(targetScroll,0,totalH);
+}
